@@ -76,12 +76,11 @@ begin
         -- Restart FSMs
         cmd_state_Q <= IDLE;
         spi_state_Q <= IDLE;
-        sClkCntr <= "00000";
 
-        -- Reset variables
-        timerDone <= '0';
 
       elsif (rising_edge(clk)) then
+        cmd_state_Q <= cmd_state_D;
+        spi_state_Q <= spi_state_D;
 
       end if;
 
@@ -91,9 +90,9 @@ begin
     command_fsm : process (cmd_state_Q, SPIdone)
     begin
         -- Assign state logic and default values
-        cmd_state_D <= cmd_state_Q;
+        --cmd_state_D <= cmd_state_Q;
         SPIstart <= '0';
-        toSPIbytes <= x"000000";
+        --toSPIbytes <= x"000000";
 
         -- Begin case statement for Command FSM
         case (cmd_state_Q) is
@@ -104,6 +103,7 @@ begin
 
           when WRITE_ADDR2D =>
             if SPIdone = '1' then
+               SPIstart <= '0';
               cmd_state_D <= DONE_STARTUP;
             elsif SPIdone = '0' then
               cmd_state_D <= WRITE_ADDR2D;
@@ -178,18 +178,18 @@ begin
     end process command_fsm;
 
     -- SPI FSM implementation
-    spi_fsm : process (spi_state_Q, SPIstart)
+    spi_fsm : process (spi_state_Q, SPIstart, timerDone)
     begin
       -- Assign state logic and default values
-        spi_state_D <= spi_state_Q;
+        --spi_state_D <= spi_state_Q;
         SPIdone <= '0';
         timerStart <= '0';
-        timerMax <= (others => '0');
         SCLK <= '0';
         CSb <= '0';
 
         case (spi_state_Q) is
           when IDLE =>
+            timerMax <= (others => '1');
             CSb <= '1';
             if (SPIstart = '1') then
               spi_state_D <= SET_CS_LOW;
@@ -201,7 +201,7 @@ begin
             timerStart <= '1';
             timerMax <= "000000000000000000000010011";
             if (timerDone = '1') then
-              spi_state_D <= SET_CS_HI;
+              spi_state_D <= S_CLK_HI;
             elsif (timerDone = '0') then
               spi_state_D <= SET_CS_LOW;
             end if;
@@ -226,12 +226,10 @@ begin
             end if;
 
           when INC_SCLK_CNTR =>
-            sClkCntr <= sClkCntr + 1;
             spi_state_D <= CHECK_SCLK_CNTR;
 
           when CHECK_SCLK_CNTR =>
             if (sClkCntr = 24) then
-              sClkCntr <= "00000";
               spi_state_D <= SET_CS_HI;
             elsif (sClkCntr < 24) then
               spi_state_D <= S_CLK_HI;
@@ -242,8 +240,10 @@ begin
             spi_state_D <= WAIT_100MS;
 
           when WAIT_100MS =>
+            CSb <= '1';
             timerStart <= '1';
             timerMax <= "101111101011110000100000000"; --100 million
+            timerMax <= "000000000011000011010100000";
             if (timerDone = '1') then
               SPIdone <= '1';
               spi_state_D <= IDLE;
@@ -254,6 +254,19 @@ begin
         end case;
 
     end process spi_fsm;
+    
+    SClkCounter: process(reset, clk)
+    begin
+        if (reset = '1') then
+            sClkCntr <= (others => '0');
+        elsif (rising_edge(clk)) then
+            if (spi_state_Q = INC_SCLK_CNTR) then
+                sClkCntr <= sClkCntr + 1;
+            elsif (sClkCntr = 24 AND spi_state_Q = CHECK_SCLK_CNTR) then
+                sClkCntr <= (others => '0');
+            end if;
+        end if;
+    end process SClkCounter;
 
 
     TimerForFSM: process(reset,clk)
@@ -264,7 +277,8 @@ begin
         if(timerStart = '1') then
           if(timerCntr < timerMax) then
             timerCntr <= timerCntr + 1;
-          else timerCntr <= (others => '0');
+          elsif (timerCntr = timerMax) then
+           timerCntr <= (others => '0');
           end if;
           else timerCntr <= (others => '0');
         end if;
