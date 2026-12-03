@@ -4,7 +4,7 @@
 
 set TIME_start [clock seconds] 
 namespace eval ::optrace {
-  variable script "C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.runs/synth_1/accel_spi_rw.tcl"
+  variable script "C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.runs/synth_1/lab5_top.tcl"
   variable category "vivado_synth"
 }
 
@@ -70,7 +70,13 @@ set_property ip_output_repo c:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/
 set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
-read_vhdl -library xil_defaultlib C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/accel_spi_rw.vhd
+read_vhdl -library xil_defaultlib {
+  C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/debounce.vhd
+  C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/pulseGenerator.vhd
+  C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/seg7_hex.vhd
+  C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/seg7_controller.vhd
+  C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/lab5_top.vhd
+}
 OPTRACE "Adding files" END { }
 # Mark all dcp files as not used in implementation to prevent them from being
 # stitched into the results of this synthesis run. Any black boxes in the
@@ -84,10 +90,12 @@ read_xdc C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/cons
 set_property used_in_implementation false [get_files C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc]
 
 set_param ips.enableIPCacheLiteLoad 1
+
+read_checkpoint -auto_incremental -incremental C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/utils_1/imports/synth_1/lab5_top.dcp
 close [open __synthesis_is_running__ w]
 
 OPTRACE "synth_design" START { }
-synth_design -top accel_spi_rw -part xc7a100tcsg324-1
+synth_design -top lab5_top -part xc7a100tcsg324-1
 OPTRACE "synth_design" END { }
 if { [get_msg_config -count -severity {CRITICAL WARNING}] > 0 } {
  send_msg_id runtcl-6 info "Synthesis results are not added to the cache due to CRITICAL_WARNING"
@@ -97,10 +105,10 @@ if { [get_msg_config -count -severity {CRITICAL WARNING}] > 0 } {
 OPTRACE "write_checkpoint" START { CHECKPOINT }
 # disable binary constraint mode for synth run checkpoints
 set_param constraints.enableBinaryConstraints false
-write_checkpoint -force -noxdef accel_spi_rw.dcp
+write_checkpoint -force -noxdef lab5_top.dcp
 OPTRACE "write_checkpoint" END { }
 OPTRACE "synth reports" START { REPORT }
-generate_parallel_reports -reports { "report_utilization -file accel_spi_rw_utilization_synth.rpt -pb accel_spi_rw_utilization_synth.pb"  } 
+generate_parallel_reports -reports { "report_utilization -file lab5_top_utilization_synth.rpt -pb lab5_top_utilization_synth.pb"  } 
 OPTRACE "synth reports" END { }
 file delete __synthesis_is_running__
 close [open __synthesis_is_complete__ w]

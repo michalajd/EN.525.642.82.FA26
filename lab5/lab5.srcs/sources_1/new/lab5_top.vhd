@@ -30,6 +30,7 @@ entity lab5_top is
           BTND      : in std_logic; --btnd (down)
           BTNL      : in std_logic; --btnl (left)
           BTNR      : in std_logic; --btnr (right)
+          SW        : in std_logic_vector (3 downto 0); -- switches
           VGA_R     : out std_logic_vector (3 downto 0); --vga red input
           VGA_B     : out std_logic_vector (3 downto 0); --vga blue input
           VGA_G     : out std_logic_vector (3 downto 0); --vga green input
@@ -133,25 +134,27 @@ begin
             x_square <= x_default;
             y_square <= y_default;
         elsif (rising_edge(CLK)) then
-            if (btnu_db = '1') then
-                if (y_square = "00000000") then
-                    y_square <= "00001101";
-                else y_square <= y_square - 1;
-                end if;
-            elsif (btnd_db = '1') then
-                if (y_square = "00001101") then
-                    y_square <= "00000000";
-                else y_square <= y_square + 1;
-                end if;
-            elsif (btnl_db = '1') then
-                if (x_square = "00000000") then
-                    x_square <= "00010011";
-                else x_square <= x_square - 1;
-                end if;
-            elsif (btnr_db = '1') then
-                if (x_square = "00010011") then
-                    x_square <= "00000000";
-                else x_square <= x_square + 1;
+            if (SW(0) = '1') then
+                if (btnu_db = '1') then
+                    if (y_square = "00000000") then
+                        y_square <= "00001110";
+                    else y_square <= y_square - 1;
+                    end if;
+                elsif (btnd_db = '1') then
+                    if (y_square = "00001110") then
+                        y_square <= "00000000";
+                    else y_square <= y_square + 1;
+                    end if;
+                elsif (btnl_db = '1') then
+                    if (x_square = "00000000") then
+                        x_square <= "00010011";
+                    else x_square <= x_square - 1;
+                    end if;
+                elsif (btnr_db = '1') then
+                    if (x_square = "00010011") then
+                        x_square <= "00000000";
+                    else x_square <= x_square + 1;
+                    end if;
                 end if;
             end if;
         end if;

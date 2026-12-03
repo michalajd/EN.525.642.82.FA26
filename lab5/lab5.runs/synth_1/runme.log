@@ -1,6 +1,6 @@
 
 *** Running vivado
-    with args -log accel_spi_rw.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source accel_spi_rw.tcl
+    with args -log lab5_top.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source lab5_top.tcl
 
 
 
@@ -8,205 +8,117 @@
   **** SW Build 5076996 on Wed May 22 18:37:14 MDT 2024
   **** IP Build 5075265 on Wed May 22 21:45:21 MDT 2024
   **** SharedData Build 5076995 on Wed May 22 18:29:18 MDT 2024
-  **** Start of session at: Thu Nov 12 00:34:04 2026
+  **** Start of session at: Thu Dec  3 13:44:49 2026
     ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
     ** Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 
-source accel_spi_rw.tcl -notrace
-Command: synth_design -top accel_spi_rw -part xc7a100tcsg324-1
+source lab5_top.tcl -notrace
+Command: read_checkpoint -auto_incremental -incremental C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/utils_1/imports/synth_1/lab5_top.dcp
+INFO: [Vivado 12-5825] Read reference checkpoint from C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/utils_1/imports/synth_1/lab5_top.dcp for incremental synthesis
+INFO: [Vivado 12-7989] Please ensure there are no constraint changes
+Command: synth_design -top lab5_top -part xc7a100tcsg324-1
 Starting synth_design
 Attempting to get a license for feature 'Synthesis' and/or device 'xc7a100t'
 INFO: [Common 17-349] Got license for feature 'Synthesis' and/or device 'xc7a100t'
 INFO: [Device 21-403] Loading part xc7a100tcsg324-1
 INFO: [Device 21-9227] Part: xc7a100tcsg324-1 does not have CEAM library.
+INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
+INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 2 processes.
 INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
-INFO: [Synth 8-7075] Helper process launched with PID 2568
+INFO: [Synth 8-7075] Helper process launched with PID 11696
 ---------------------------------------------------------------------------------
-Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 1465.148 ; gain = 447.625
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 1462.258 ; gain = 448.242
 ---------------------------------------------------------------------------------
-INFO: [Synth 8-638] synthesizing module 'accel_spi_rw' [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/accel_spi_rw.vhd:43]
-WARNING: [Synth 8-614] signal 'timerDone' is read in the process but is not in the sensitivity list [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/accel_spi_rw.vhd:183]
-WARNING: [Synth 8-614] signal 'sClkCntr' is read in the process but is not in the sensitivity list [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/accel_spi_rw.vhd:183]
-INFO: [Synth 8-256] done synthesizing module 'accel_spi_rw' (0#1) [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/accel_spi_rw.vhd:43]
-WARNING: [Synth 8-6014] Unused sequential element cmd_state_D_reg was removed.  [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/accel_spi_rw.vhd:85]
-WARNING: [Synth 8-6014] Unused sequential element spi_state_D_reg was removed.  [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/accel_spi_rw.vhd:86]
+INFO: [Synth 8-638] synthesizing module 'lab5_top' [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/lab5_top.vhd:43]
+INFO: [Synth 8-638] synthesizing module 'pulseGenerator' [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/pulseGenerator.vhd:12]
+INFO: [Synth 8-256] done synthesizing module 'pulseGenerator' (0#1) [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/pulseGenerator.vhd:12]
+INFO: [Synth 8-638] synthesizing module 'debounce' [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/debounce.vhd:33]
+INFO: [Synth 8-256] done synthesizing module 'debounce' (0#1) [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/debounce.vhd:33]
+INFO: [Synth 8-638] synthesizing module 'seg7_controller' [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/seg7_controller.vhd:24]
+INFO: [Synth 8-226] default block is never used [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/seg7_controller.vhd:56]
+INFO: [Synth 8-638] synthesizing module 'seg7_hex' [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/seg7_hex.vhd:9]
+INFO: [Synth 8-256] done synthesizing module 'seg7_hex' (0#1) [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/seg7_hex.vhd:9]
+INFO: [Synth 8-226] default block is never used [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/seg7_controller.vhd:71]
+INFO: [Synth 8-256] done synthesizing module 'seg7_controller' (0#1) [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/seg7_controller.vhd:24]
+WARNING: [Synth 8-614] signal 'x_default' is read in the process but is not in the sensitivity list [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/lab5_top.vhd:131]
+WARNING: [Synth 8-614] signal 'y_default' is read in the process but is not in the sensitivity list [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/lab5_top.vhd:131]
+WARNING: [Synth 8-614] signal 'x_square' is read in the process but is not in the sensitivity list [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/lab5_top.vhd:165]
+WARNING: [Synth 8-614] signal 'y_square' is read in the process but is not in the sensitivity list [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/lab5_top.vhd:165]
+INFO: [Synth 8-256] done synthesizing module 'lab5_top' (0#1) [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/lab5_top.vhd:43]
+WARNING: [Synth 8-7129] Port SW[3] in module lab5_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SW[2] in module lab5_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SW[1] in module lab5_top is either unconnected or has no load
 ---------------------------------------------------------------------------------
-Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 1579.191 ; gain = 561.668
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 1574.590 ; gain = 560.574
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 1579.191 ; gain = 561.668
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 1574.590 ; gain = 560.574
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 1579.191 ; gain = 561.668
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 1574.590 ; gain = 560.574
 ---------------------------------------------------------------------------------
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.008 . Memory (MB): peak = 1579.191 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1574.590 ; gain = 0.000
 INFO: [Project 1-570] Preparing netlist for logic optimization
 
 Processing XDC Constraints
 Initializing timing engine
 Parsing XDC File [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc]
-WARNING: [Vivado 12-584] No ports matched 'CLK'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:7]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:7]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'RST'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:11]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:11]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'SEG7_CATH[0]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:58]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:58]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'SEG7_CATH[1]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:59]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:59]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'SEG7_CATH[2]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:60]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:60]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'SEG7_CATH[3]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:61]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:61]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'SEG7_CATH[4]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:62]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:62]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'SEG7_CATH[5]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:63]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:63]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'SEG7_CATH[6]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:64]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:64]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'SEG7_CATH[7]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:65]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:65]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'AN[0]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:69]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:69]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'AN[1]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:70]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:70]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'AN[2]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:71]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:71]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'AN[3]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:72]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:72]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'AN[4]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:73]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:73]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'AN[5]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:74]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:74]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'AN[6]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:75]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:75]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'AN[7]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:76]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:76]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'BTNU'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:84]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:84]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'BTNL'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:85]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:85]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'BTNR'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:86]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:86]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'BTND'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:87]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:87]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'VGA_R[0]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:155]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:155]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'VGA_R[1]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:156]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:156]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'VGA_R[2]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:157]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:157]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'VGA_R[3]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:158]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:158]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'VGA_G[0]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:160]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:160]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'VGA_G[1]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:161]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:161]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'VGA_G[2]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:162]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:162]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'VGA_G[3]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:163]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:163]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'VGA_B[0]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:165]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:165]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'VGA_B[1]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:166]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:166]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'VGA_B[2]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:167]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:167]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'VGA_B[3]'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:168]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:168]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'VGA_HS'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:170]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:170]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
-WARNING: [Vivado 12-584] No ports matched 'VGA_VS'. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:171]
-CRITICAL WARNING: [Common 17-55] 'set_property' expects at least one object. [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc:171]
-Resolution: If [get_<value>] was used to populate the object, check to make sure this command returns at least one valid object.
 Finished Parsing XDC File [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc]
+INFO: [Project 1-236] Implementation specific constraints were found while reading constraint file [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/constrs_1/new/lab5_constraints.xdc]. These constraints will be ignored for synthesis but will be used in implementation. Impacted constraints are listed in the file [.Xil/lab5_top_propImpl.xdc].
+Resolution: To avoid this warning, move constraints listed in [.Xil/lab5_top_propImpl.xdc] to another XDC file and exclude this new file from synthesis with the used_in_synthesis property (File Properties dialog in GUI) and re-run elaboration/synthesis.
 Completed Processing XDC Constraints
 
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1686.246 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1679.141 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.027 . Memory (MB): peak = 1686.246 ; gain = 0.000
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1679.141 ; gain = 0.000
+INFO: [Designutils 20-5440] No compile time benefit to using incremental synthesis; A full resynthesis will be run
+INFO: [Designutils 20-4379] Flow is switching to default flow due to incremental criteria not met. If you would like to alter this behaviour and have the flow terminate instead, please set the following parameter config_implementation {autoIncr.Synth.RejectBehavior Terminate}
 ---------------------------------------------------------------------------------
-Finished Constraint Validation : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 1686.246 ; gain = 668.723
+Finished Constraint Validation : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 1679.141 ; gain = 665.125
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Loading Part and Timing Information
 ---------------------------------------------------------------------------------
 Loading part: xc7a100tcsg324-1
 ---------------------------------------------------------------------------------
-Finished Loading Part and Timing Information : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 1686.246 ; gain = 668.723
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 1679.141 ; gain = 665.125
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying 'set_property' XDC Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 1686.246 ; gain = 668.723
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 1679.141 ; gain = 665.125
 ---------------------------------------------------------------------------------
-WARNING: [Synth 8-327] inferring latch for variable 'cmd_state_Q_reg' [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/accel_spi_rw.vhd:77]
-WARNING: [Synth 8-327] inferring latch for variable 'sClkCntr_reg' [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/accel_spi_rw.vhd:231]
-WARNING: [Synth 8-327] inferring latch for variable 'sClkCntr_reg' [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/accel_spi_rw.vhd:79]
-WARNING: [Synth 8-327] inferring latch for variable 'spi_state_Q_reg' [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/accel_spi_rw.vhd:78]
-WARNING: [Synth 8-327] inferring latch for variable 'timerDone_reg' [C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/accel_spi_rw.vhd:82]
 ---------------------------------------------------------------------------------
-Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:11 ; elapsed = 00:00:14 . Memory (MB): peak = 1686.246 ; gain = 668.723
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:11 ; elapsed = 00:00:13 . Memory (MB): peak = 1679.141 ; gain = 665.125
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start RTL Component Statistics 
 ---------------------------------------------------------------------------------
 Detailed RTL Component Info : 
 +---Adders : 
-	   2 Input   27 Bit       Adders := 1     
-	   2 Input    5 Bit       Adders := 1     
+	   2 Input   10 Bit       Adders := 2     
+	   2 Input    8 Bit       Adders := 4     
+	   2 Input    3 Bit       Adders := 1     
++---XORs : 
+	   2 Input      1 Bit         XORs := 1     
 +---Registers : 
-	               27 Bit    Registers := 1     
-	               24 Bit    Registers := 2     
+	               10 Bit    Registers := 2     
+	                8 Bit    Registers := 2     
+	                3 Bit    Registers := 1     
+	                1 Bit    Registers := 8     
 +---Muxes : 
-	   8 Input   27 Bit        Muxes := 1     
-	   2 Input   27 Bit        Muxes := 2     
-	   2 Input    8 Bit        Muxes := 5     
-	   8 Input    5 Bit        Muxes := 1     
-	   8 Input    1 Bit        Muxes := 3     
-	  14 Input    1 Bit        Muxes := 1     
-	   2 Input    1 Bit        Muxes := 1     
+	   2 Input   10 Bit        Muxes := 2     
+	   8 Input    8 Bit        Muxes := 1     
+	   2 Input    8 Bit        Muxes := 2     
+	   2 Input    3 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 7     
 ---------------------------------------------------------------------------------
 Finished RTL Component Statistics 
 ---------------------------------------------------------------------------------
@@ -223,46 +135,29 @@ Finished Part Resource Summary
 Start Cross Boundary and Area Optimization
 ---------------------------------------------------------------------------------
 WARNING: [Synth 8-7080] Parallel synthesis criteria is not met
-WARNING: [Synth 8-264] enable of latch \sClkCntr_reg[2]  is always disabled
-WARNING: [Synth 8-264] enable of latch \sClkCntr_reg[2]  is always disabled
-WARNING: [Synth 8-264] enable of latch \sClkCntr_reg[1]  is always disabled
-WARNING: [Synth 8-264] enable of latch \sClkCntr_reg[1]  is always disabled
-WARNING: [Synth 8-264] enable of latch \sClkCntr_reg[3]  is always disabled
-WARNING: [Synth 8-264] enable of latch \sClkCntr_reg[3]  is always disabled
-WARNING: [Synth 8-264] enable of latch \sClkCntr_reg[4]  is always disabled
-WARNING: [Synth 8-264] enable of latch \sClkCntr_reg[4]  is always disabled
-WARNING: [Synth 8-3332] Sequential element (sClkCntr_reg[4]) is unused and will be removed from module accel_spi_rw.
-WARNING: [Synth 8-3332] Sequential element (sClkCntr_reg[3]) is unused and will be removed from module accel_spi_rw.
-WARNING: [Synth 8-3332] Sequential element (sClkCntr_reg[2]) is unused and will be removed from module accel_spi_rw.
-WARNING: [Synth 8-3332] Sequential element (sClkCntr_reg[1]) is unused and will be removed from module accel_spi_rw.
-WARNING: [Synth 8-3332] Sequential element (sClkCntr_reg[0]) is unused and will be removed from module accel_spi_rw.
-WARNING: [Synth 8-3332] Sequential element (sClkCntr_reg[4]__0) is unused and will be removed from module accel_spi_rw.
-WARNING: [Synth 8-3332] Sequential element (sClkCntr_reg[3]__0) is unused and will be removed from module accel_spi_rw.
-WARNING: [Synth 8-3332] Sequential element (sClkCntr_reg[2]__0) is unused and will be removed from module accel_spi_rw.
-WARNING: [Synth 8-3332] Sequential element (sClkCntr_reg[1]__0) is unused and will be removed from module accel_spi_rw.
-WARNING: [Synth 8-3332] Sequential element (sClkCntr_reg[0]__0) is unused and will be removed from module accel_spi_rw.
-WARNING: [Synth 8-3332] Sequential element (timerDone_reg) is unused and will be removed from module accel_spi_rw.
-WARNING: [Synth 8-3332] Sequential element (cmd_state_Q_reg[0]) is unused and will be removed from module accel_spi_rw.
+WARNING: [Synth 8-7129] Port SW[3] in module lab5_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SW[2] in module lab5_top is either unconnected or has no load
+WARNING: [Synth 8-7129] Port SW[1] in module lab5_top is either unconnected or has no load
 ---------------------------------------------------------------------------------
-Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:12 ; elapsed = 00:00:15 . Memory (MB): peak = 1686.246 ; gain = 668.723
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 1679.141 ; gain = 665.125
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Applying XDC Timing Constraints
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:18 ; elapsed = 00:00:23 . Memory (MB): peak = 1686.246 ; gain = 668.723
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:19 ; elapsed = 00:00:22 . Memory (MB): peak = 1679.141 ; gain = 665.125
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Timing Optimization
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Timing Optimization : Time (s): cpu = 00:00:18 ; elapsed = 00:00:23 . Memory (MB): peak = 1686.246 ; gain = 668.723
+Finished Timing Optimization : Time (s): cpu = 00:00:19 ; elapsed = 00:00:22 . Memory (MB): peak = 1679.141 ; gain = 665.125
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Technology Mapping
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Technology Mapping : Time (s): cpu = 00:00:18 ; elapsed = 00:00:23 . Memory (MB): peak = 1686.246 ; gain = 668.723
+Finished Technology Mapping : Time (s): cpu = 00:00:20 ; elapsed = 00:00:23 . Memory (MB): peak = 1679.141 ; gain = 665.125
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start IO Insertion
@@ -280,37 +175,37 @@ Start Final Netlist Cleanup
 Finished Final Netlist Cleanup
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished IO Insertion : Time (s): cpu = 00:00:22 ; elapsed = 00:00:27 . Memory (MB): peak = 1686.246 ; gain = 668.723
+Finished IO Insertion : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1679.141 ; gain = 665.125
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Instances
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Instances : Time (s): cpu = 00:00:22 ; elapsed = 00:00:27 . Memory (MB): peak = 1686.246 ; gain = 668.723
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1679.141 ; gain = 665.125
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Rebuilding User Hierarchy
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:22 ; elapsed = 00:00:27 . Memory (MB): peak = 1686.246 ; gain = 668.723
+Finished Rebuilding User Hierarchy : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1679.141 ; gain = 665.125
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Ports
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Ports : Time (s): cpu = 00:00:22 ; elapsed = 00:00:27 . Memory (MB): peak = 1686.246 ; gain = 668.723
+Finished Renaming Generated Ports : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1679.141 ; gain = 665.125
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Handling Custom Attributes
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Handling Custom Attributes : Time (s): cpu = 00:00:22 ; elapsed = 00:00:27 . Memory (MB): peak = 1686.246 ; gain = 668.723
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1679.141 ; gain = 665.125
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Renaming Generated Nets
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
-Finished Renaming Generated Nets : Time (s): cpu = 00:00:22 ; elapsed = 00:00:27 . Memory (MB): peak = 1686.246 ; gain = 668.723
+Finished Renaming Generated Nets : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1679.141 ; gain = 665.125
 ---------------------------------------------------------------------------------
 ---------------------------------------------------------------------------------
 Start Writing Synthesis Report
@@ -323,32 +218,44 @@ Report BlackBoxes:
 +-+--------------+----------+
 
 Report Cell Usage: 
-+------+-----+------+
-|      |Cell |Count |
-+------+-----+------+
-|1     |OBUF |    43|
-+------+-----+------+
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |BUFG   |     1|
+|2     |CARRY4 |    46|
+|3     |LUT1   |     3|
+|4     |LUT2   |   178|
+|5     |LUT3   |    33|
+|6     |LUT4   |    33|
+|7     |LUT5   |    37|
+|8     |LUT6   |    59|
+|9     |FDCE   |   191|
+|10    |FDPE   |     6|
+|11    |IBUF   |     7|
+|12    |OBUF   |    30|
++------+-------+------+
 ---------------------------------------------------------------------------------
-Finished Writing Synthesis Report : Time (s): cpu = 00:00:22 ; elapsed = 00:00:27 . Memory (MB): peak = 1686.246 ; gain = 668.723
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1679.141 ; gain = 665.125
 ---------------------------------------------------------------------------------
-Synthesis finished with 0 errors, 0 critical warnings and 26 warnings.
-Synthesis Optimization Runtime : Time (s): cpu = 00:00:15 ; elapsed = 00:00:24 . Memory (MB): peak = 1686.246 ; gain = 561.668
-Synthesis Optimization Complete : Time (s): cpu = 00:00:22 ; elapsed = 00:00:27 . Memory (MB): peak = 1686.246 ; gain = 668.723
+Synthesis finished with 0 errors, 0 critical warnings and 4 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:17 ; elapsed = 00:00:25 . Memory (MB): peak = 1679.141 ; gain = 560.574
+Synthesis Optimization Complete : Time (s): cpu = 00:00:24 ; elapsed = 00:00:27 . Memory (MB): peak = 1679.141 ; gain = 665.125
 INFO: [Project 1-571] Translating synthesized netlist
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1686.246 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.004 . Memory (MB): peak = 1679.141 ; gain = 0.000
+INFO: [Netlist 29-17] Analyzing 46 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
 INFO: [Project 1-570] Preparing netlist for logic optimization
 INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
-Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 1686.246 ; gain = 0.000
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.001 . Memory (MB): peak = 1679.141 ; gain = 0.000
 INFO: [Project 1-111] Unisim Transformation Summary:
 No Unisim elements were transformed.
 
-Synth Design complete | Checksum: 62550ff5
+Synth Design complete | Checksum: c51c3779
 INFO: [Common 17-83] Releasing license: Synthesis
-15 Infos, 66 Warnings, 36 Critical Warnings and 0 Errors encountered.
+34 Infos, 11 Warnings, 0 Critical Warnings and 0 Errors encountered.
 synth_design completed successfully
-synth_design: Time (s): cpu = 00:00:27 ; elapsed = 00:00:41 . Memory (MB): peak = 1686.246 ; gain = 1096.250
-INFO: [runtcl-6] Synthesis results are not added to the cache due to CRITICAL_WARNING
-Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.112 . Memory (MB): peak = 1686.246 ; gain = 0.000
-INFO: [Common 17-1381] The checkpoint 'C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.runs/synth_1/accel_spi_rw.dcp' has been generated.
-INFO: [Vivado 12-24828] Executing command : report_utilization -file accel_spi_rw_utilization_synth.rpt -pb accel_spi_rw_utilization_synth.pb
-INFO: [Common 17-206] Exiting Vivado at Thu Nov 12 00:34:52 2026...
+synth_design: Time (s): cpu = 00:00:28 ; elapsed = 00:00:33 . Memory (MB): peak = 1679.141 ; gain = 1083.789
+Write ShapeDB Complete: Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.006 . Memory (MB): peak = 1679.141 ; gain = 0.000
+INFO: [Common 17-1381] The checkpoint 'C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.runs/synth_1/lab5_top.dcp' has been generated.
+INFO: [Vivado 12-24828] Executing command : report_utilization -file lab5_top_utilization_synth.rpt -pb lab5_top_utilization_synth.pb
+INFO: [Common 17-206] Exiting Vivado at Thu Dec  3 13:45:30 2026...
