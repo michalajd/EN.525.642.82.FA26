@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
-| Date         : Thu Dec  3 13:46:53 2026
+| Date         : Fri Dec  4 13:24:43 2026
 | Host         : MICHALADENND5D2 running 64-bit major release  (build 9200)
 | Command      : report_timing_summary -max_paths 10 -report_unconstrained -file lab5_top_timing_summary_routed.rpt -pb lab5_top_timing_summary_routed.pb -rpx lab5_top_timing_summary_routed.rpx -warn_on_violation
 | Design       : lab5_top
@@ -41,9 +41,11 @@ Timing Summary Report
 | ------------------
 ------------------------------------------------------------------------------------------------
 
-Rule       Severity          Description                  Violations  
----------  ----------------  ---------------------------  ----------  
-TIMING-17  Critical Warning  Non-clocked sequential cell  197         
+Rule       Severity          Description                     Violations  
+---------  ----------------  ------------------------------  ----------  
+TIMING-17  Critical Warning  Non-clocked sequential cell     292         
+TIMING-20  Warning           Non-clocked latch               12          
+LATCH-1    Advisory          Existing latches in the design  1           
 
 Note: This report is based on the most recent report_methodology run and may not be up-to-date. Run report_methodology on the current design for the latest report.
 
@@ -53,12 +55,12 @@ check_timing report
 
 Table of Contents
 -----------------
-1. checking no_clock (275)
+1. checking no_clock (445)
 2. checking constant_clock (0)
 3. checking pulse_width_clock (0)
-4. checking unconstrained_internal_endpoints (526)
-5. checking no_input_delay (6)
-6. checking no_output_delay (29)
+4. checking unconstrained_internal_endpoints (790)
+5. checking no_input_delay (9)
+6. checking no_output_delay (32)
 7. checking multiple_clock (0)
 8. checking generated_clocks (0)
 9. checking loops (0)
@@ -66,9 +68,39 @@ Table of Contents
 11. checking partial_output_delay (0)
 12. checking latch_loops (0)
 
-1. checking no_clock (275)
+1. checking no_clock (445)
 --------------------------
- There are 194 register/latch pins with no clock driven by root clock pin: CLK (HIGH)
+ There are 289 register/latch pins with no clock driven by root clock pin: CLK (HIGH)
+
+ There are 6 register/latch pins with no clock driven by root clock pin: inst_accel/FSM_onehot_cmd_state_Q_reg[0]/Q (HIGH)
+
+ There are 6 register/latch pins with no clock driven by root clock pin: inst_accel/FSM_onehot_cmd_state_Q_reg[10]/Q (HIGH)
+
+ There are 6 register/latch pins with no clock driven by root clock pin: inst_accel/FSM_onehot_cmd_state_Q_reg[12]/Q (HIGH)
+
+ There are 6 register/latch pins with no clock driven by root clock pin: inst_accel/FSM_onehot_cmd_state_Q_reg[2]/Q (HIGH)
+
+ There are 6 register/latch pins with no clock driven by root clock pin: inst_accel/FSM_onehot_cmd_state_Q_reg[4]/Q (HIGH)
+
+ There are 6 register/latch pins with no clock driven by root clock pin: inst_accel/FSM_onehot_cmd_state_Q_reg[6]/Q (HIGH)
+
+ There are 6 register/latch pins with no clock driven by root clock pin: inst_accel/FSM_onehot_cmd_state_Q_reg[8]/Q (HIGH)
+
+ There are 3 register/latch pins with no clock driven by root clock pin: inst_accel/sClkCntr_reg[0]/Q (HIGH)
+
+ There are 3 register/latch pins with no clock driven by root clock pin: inst_accel/sClkCntr_reg[1]/Q (HIGH)
+
+ There are 3 register/latch pins with no clock driven by root clock pin: inst_accel/sClkCntr_reg[2]/Q (HIGH)
+
+ There are 3 register/latch pins with no clock driven by root clock pin: inst_accel/sClkCntr_reg[3]/Q (HIGH)
+
+ There are 3 register/latch pins with no clock driven by root clock pin: inst_accel/sClkCntr_reg[4]/Q (HIGH)
+
+ There are 6 register/latch pins with no clock driven by root clock pin: inst_accel/spi_state_Q_reg[0]/Q (HIGH)
+
+ There are 6 register/latch pins with no clock driven by root clock pin: inst_accel/spi_state_Q_reg[1]/Q (HIGH)
+
+ There are 6 register/latch pins with no clock driven by root clock pin: inst_accel/spi_state_Q_reg[2]/Q (HIGH)
 
  There are 3 register/latch pins with no clock driven by root clock pin: inst_seg7/khzdiv_inst/pulseCnt_reg[0]/Q (HIGH)
 
@@ -135,23 +167,23 @@ Table of Contents
  There are 0 register/latch pins which need pulse_width check
 
 
-4. checking unconstrained_internal_endpoints (526)
+4. checking unconstrained_internal_endpoints (790)
 --------------------------------------------------
- There are 526 pins that are not constrained for maximum delay. (HIGH)
+ There are 790 pins that are not constrained for maximum delay. (HIGH)
 
  There are 0 pins that are not constrained for maximum delay due to constant clock.
 
 
-5. checking no_input_delay (6)
+5. checking no_input_delay (9)
 ------------------------------
- There are 6 input ports with no input delay specified. (HIGH)
+ There are 9 input ports with no input delay specified. (HIGH)
 
  There are 0 input ports with no input delay but user has a false path constraint.
 
 
-6. checking no_output_delay (29)
+6. checking no_output_delay (32)
 --------------------------------
- There are 29 ports with no output delay specified. (HIGH)
+ There are 32 ports with no output delay specified. (HIGH)
 
  There are 0 ports with no output delay but user has a false path constraint
 
@@ -196,7 +228,7 @@ Table of Contents
 
     WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
     -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
-        inf        0.000                      0                  555          inf        0.000                      0                  555           NA           NA                      NA                    NA  
+        inf        0.000                      0                  822          inf        0.000                      0                  822           NA           NA                      NA                    NA  
 
 
 There are no user specified timing constraints.
@@ -265,307 +297,331 @@ Path Group:  (none)
 From Clock:  
   To Clock:  
 
-Max Delay           555 Endpoints
-Min Delay           555 Endpoints
+Max Delay           822 Endpoints
+Min Delay           822 Endpoints
 --------------------------------------------------------------------------------------
 
 
 Max Delay Paths
 --------------------------------------------------------------------------------------
 Slack:                    inf
-  Source:                 y_square_reg[0]/C
-                            (rising edge-triggered cell FDPE)
-  Destination:            VGA_B[0]
-                            (output port)
-  Path Group:             (none)
-  Path Type:              Max at Slow Process Corner
-  Data Path Delay:        14.202ns  (logic 4.988ns (35.122%)  route 9.214ns (64.878%))
-  Logic Levels:           6  (CARRY4=1 FDPE=1 LUT3=1 LUT6=2 OBUF=1)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    SLICE_X4Y95          FDPE                         0.000     0.000 r  y_square_reg[0]/C
-    SLICE_X4Y95          FDPE (Prop_fdpe_C_Q)         0.456     0.456 f  y_square_reg[0]/Q
-                         net (fo=20, routed)          1.319     1.775    up_debounce/Q[0]
-    SLICE_X6Y96          LUT6 (Prop_lut6_I3_O)        0.124     1.899 r  up_debounce/y_square[7]_i_4/O
-                         net (fo=3, routed)           0.817     2.716    up_debounce_n_10
-    SLICE_X5Y97          LUT3 (Prop_lut3_I2_O)        0.124     2.840 r  VGA_R_OBUF[3]_inst_i_10/O
-                         net (fo=1, routed)           0.000     2.840    VGA_R_OBUF[3]_inst_i_10_n_0
-    SLICE_X5Y97          CARRY4 (Prop_carry4_S[0]_CO[0])
-                                                      0.364     3.204 f  VGA_R_OBUF[3]_inst_i_4/CO[0]
-                         net (fo=3, routed)           0.942     4.146    vgaRedT2
-    SLICE_X4Y94          LUT6 (Prop_lut6_I2_O)        0.373     4.519 r  VGA_B_OBUF[3]_inst_i_1/O
-                         net (fo=4, routed)           6.136    10.655    VGA_B_OBUF[0]
-    B7                   OBUF (Prop_obuf_I_O)         3.547    14.202 r  VGA_B_OBUF[0]_inst/O
-                         net (fo=0)                   0.000    14.202    VGA_B[0]
-    B7                                                                r  VGA_B[0] (OUT)
-  -------------------------------------------------------------------    -------------------
-
-Slack:                    inf
-  Source:                 y_square_reg[0]/C
+  Source:                 y_square_reg[2]/C
                             (rising edge-triggered cell FDPE)
   Destination:            VGA_G[0]
                             (output port)
   Path Group:             (none)
   Path Type:              Max at Slow Process Corner
-  Data Path Delay:        14.083ns  (logic 4.979ns (35.355%)  route 9.104ns (64.645%))
-  Logic Levels:           6  (CARRY4=1 FDPE=1 LUT3=1 LUT6=2 OBUF=1)
+  Data Path Delay:        14.887ns  (logic 5.514ns (37.041%)  route 9.373ns (62.959%))
+  Logic Levels:           7  (CARRY4=2 FDPE=1 LUT3=1 LUT5=1 LUT6=1 OBUF=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X4Y95          FDPE                         0.000     0.000 r  y_square_reg[0]/C
-    SLICE_X4Y95          FDPE (Prop_fdpe_C_Q)         0.456     0.456 f  y_square_reg[0]/Q
-                         net (fo=20, routed)          1.319     1.775    up_debounce/Q[0]
-    SLICE_X6Y96          LUT6 (Prop_lut6_I3_O)        0.124     1.899 r  up_debounce/y_square[7]_i_4/O
-                         net (fo=3, routed)           0.817     2.716    up_debounce_n_10
-    SLICE_X5Y97          LUT3 (Prop_lut3_I2_O)        0.124     2.840 r  VGA_R_OBUF[3]_inst_i_10/O
-                         net (fo=1, routed)           0.000     2.840    VGA_R_OBUF[3]_inst_i_10_n_0
-    SLICE_X5Y97          CARRY4 (Prop_carry4_S[0]_CO[0])
-                                                      0.364     3.204 f  VGA_R_OBUF[3]_inst_i_4/CO[0]
-                         net (fo=3, routed)           0.931     4.135    vgaRedT2
-    SLICE_X4Y94          LUT6 (Prop_lut6_I3_O)        0.373     4.508 r  VGA_G_OBUF[3]_inst_i_1/O
-                         net (fo=4, routed)           6.037    10.545    VGA_G_OBUF[0]
-    C6                   OBUF (Prop_obuf_I_O)         3.538    14.083 r  VGA_G_OBUF[0]_inst/O
-                         net (fo=0)                   0.000    14.083    VGA_G[0]
+    SLICE_X3Y98          FDPE                         0.000     0.000 r  y_square_reg[2]/C
+    SLICE_X3Y98          FDPE (Prop_fdpe_C_Q)         0.456     0.456 r  y_square_reg[2]/Q
+                         net (fo=19, routed)          1.407     1.863    y_square_reg_n_1_[2]
+    SLICE_X6Y97          LUT3 (Prop_lut3_I0_O)        0.150     2.013 r  VGA_R_OBUF[3]_inst_i_55/O
+                         net (fo=1, routed)           0.812     2.825    VGA_R_OBUF[3]_inst_i_55_n_1
+    SLICE_X5Y98          LUT5 (Prop_lut5_I2_O)        0.328     3.153 r  VGA_R_OBUF[3]_inst_i_30/O
+                         net (fo=1, routed)           0.472     3.625    VGA_R_OBUF[3]_inst_i_30_n_1
+    SLICE_X4Y97          CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398     4.023 r  VGA_R_OBUF[3]_inst_i_9/CO[3]
+                         net (fo=1, routed)           0.000     4.023    VGA_R_OBUF[3]_inst_i_9_n_1
+    SLICE_X4Y98          CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     4.294 f  VGA_R_OBUF[3]_inst_i_4/CO[0]
+                         net (fo=3, routed)           0.811     5.105    vgaRedT2
+    SLICE_X7Y98          LUT6 (Prop_lut6_I3_O)        0.373     5.478 r  VGA_G_OBUF[3]_inst_i_1/O
+                         net (fo=4, routed)           5.871    11.349    VGA_G_OBUF[0]
+    C6                   OBUF (Prop_obuf_I_O)         3.538    14.887 r  VGA_G_OBUF[0]_inst/O
+                         net (fo=0)                   0.000    14.887    VGA_G[0]
     C6                                                                r  VGA_G[0] (OUT)
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 y_square_reg[0]/C
+  Source:                 y_square_reg[2]/C
                             (rising edge-triggered cell FDPE)
-  Destination:            VGA_B[3]
+  Destination:            VGA_B[0]
                             (output port)
   Path Group:             (none)
   Path Type:              Max at Slow Process Corner
-  Data Path Delay:        13.923ns  (logic 4.993ns (35.858%)  route 8.931ns (64.142%))
-  Logic Levels:           6  (CARRY4=1 FDPE=1 LUT3=1 LUT6=2 OBUF=1)
+  Data Path Delay:        14.773ns  (logic 5.523ns (37.387%)  route 9.250ns (62.613%))
+  Logic Levels:           7  (CARRY4=2 FDPE=1 LUT3=1 LUT5=1 LUT6=1 OBUF=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X4Y95          FDPE                         0.000     0.000 r  y_square_reg[0]/C
-    SLICE_X4Y95          FDPE (Prop_fdpe_C_Q)         0.456     0.456 f  y_square_reg[0]/Q
-                         net (fo=20, routed)          1.319     1.775    up_debounce/Q[0]
-    SLICE_X6Y96          LUT6 (Prop_lut6_I3_O)        0.124     1.899 r  up_debounce/y_square[7]_i_4/O
-                         net (fo=3, routed)           0.817     2.716    up_debounce_n_10
-    SLICE_X5Y97          LUT3 (Prop_lut3_I2_O)        0.124     2.840 r  VGA_R_OBUF[3]_inst_i_10/O
-                         net (fo=1, routed)           0.000     2.840    VGA_R_OBUF[3]_inst_i_10_n_0
-    SLICE_X5Y97          CARRY4 (Prop_carry4_S[0]_CO[0])
-                                                      0.364     3.204 f  VGA_R_OBUF[3]_inst_i_4/CO[0]
-                         net (fo=3, routed)           0.942     4.146    vgaRedT2
-    SLICE_X4Y94          LUT6 (Prop_lut6_I2_O)        0.373     4.519 r  VGA_B_OBUF[3]_inst_i_1/O
-                         net (fo=4, routed)           5.852    10.372    VGA_B_OBUF[0]
-    D8                   OBUF (Prop_obuf_I_O)         3.552    13.923 r  VGA_B_OBUF[3]_inst/O
-                         net (fo=0)                   0.000    13.923    VGA_B[3]
-    D8                                                                r  VGA_B[3] (OUT)
+    SLICE_X3Y98          FDPE                         0.000     0.000 r  y_square_reg[2]/C
+    SLICE_X3Y98          FDPE (Prop_fdpe_C_Q)         0.456     0.456 r  y_square_reg[2]/Q
+                         net (fo=19, routed)          1.407     1.863    y_square_reg_n_1_[2]
+    SLICE_X6Y97          LUT3 (Prop_lut3_I0_O)        0.150     2.013 r  VGA_R_OBUF[3]_inst_i_55/O
+                         net (fo=1, routed)           0.812     2.825    VGA_R_OBUF[3]_inst_i_55_n_1
+    SLICE_X5Y98          LUT5 (Prop_lut5_I2_O)        0.328     3.153 r  VGA_R_OBUF[3]_inst_i_30/O
+                         net (fo=1, routed)           0.472     3.625    VGA_R_OBUF[3]_inst_i_30_n_1
+    SLICE_X4Y97          CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398     4.023 r  VGA_R_OBUF[3]_inst_i_9/CO[3]
+                         net (fo=1, routed)           0.000     4.023    VGA_R_OBUF[3]_inst_i_9_n_1
+    SLICE_X4Y98          CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     4.294 f  VGA_R_OBUF[3]_inst_i_4/CO[0]
+                         net (fo=3, routed)           0.589     4.883    vgaRedT2
+    SLICE_X7Y98          LUT6 (Prop_lut6_I2_O)        0.373     5.256 r  VGA_B_OBUF[3]_inst_i_1/O
+                         net (fo=4, routed)           5.970    11.226    VGA_B_OBUF[0]
+    B7                   OBUF (Prop_obuf_I_O)         3.547    14.773 r  VGA_B_OBUF[0]_inst/O
+                         net (fo=0)                   0.000    14.773    VGA_B[0]
+    B7                                                                r  VGA_B[0] (OUT)
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 y_square_reg[0]/C
-                            (rising edge-triggered cell FDPE)
-  Destination:            VGA_G[2]
-                            (output port)
-  Path Group:             (none)
-  Path Type:              Max at Slow Process Corner
-  Data Path Delay:        13.808ns  (logic 4.987ns (36.118%)  route 8.821ns (63.882%))
-  Logic Levels:           6  (CARRY4=1 FDPE=1 LUT3=1 LUT6=2 OBUF=1)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    SLICE_X4Y95          FDPE                         0.000     0.000 r  y_square_reg[0]/C
-    SLICE_X4Y95          FDPE (Prop_fdpe_C_Q)         0.456     0.456 f  y_square_reg[0]/Q
-                         net (fo=20, routed)          1.319     1.775    up_debounce/Q[0]
-    SLICE_X6Y96          LUT6 (Prop_lut6_I3_O)        0.124     1.899 r  up_debounce/y_square[7]_i_4/O
-                         net (fo=3, routed)           0.817     2.716    up_debounce_n_10
-    SLICE_X5Y97          LUT3 (Prop_lut3_I2_O)        0.124     2.840 r  VGA_R_OBUF[3]_inst_i_10/O
-                         net (fo=1, routed)           0.000     2.840    VGA_R_OBUF[3]_inst_i_10_n_0
-    SLICE_X5Y97          CARRY4 (Prop_carry4_S[0]_CO[0])
-                                                      0.364     3.204 f  VGA_R_OBUF[3]_inst_i_4/CO[0]
-                         net (fo=3, routed)           0.931     4.135    vgaRedT2
-    SLICE_X4Y94          LUT6 (Prop_lut6_I3_O)        0.373     4.508 r  VGA_G_OBUF[3]_inst_i_1/O
-                         net (fo=4, routed)           5.754    10.262    VGA_G_OBUF[0]
-    B6                   OBUF (Prop_obuf_I_O)         3.546    13.808 r  VGA_G_OBUF[2]_inst/O
-                         net (fo=0)                   0.000    13.808    VGA_G[2]
-    B6                                                                r  VGA_G[2] (OUT)
-  -------------------------------------------------------------------    -------------------
-
-Slack:                    inf
-  Source:                 y_square_reg[0]/C
-                            (rising edge-triggered cell FDPE)
-  Destination:            VGA_B[1]
-                            (output port)
-  Path Group:             (none)
-  Path Type:              Max at Slow Process Corner
-  Data Path Delay:        13.772ns  (logic 4.992ns (36.250%)  route 8.780ns (63.750%))
-  Logic Levels:           6  (CARRY4=1 FDPE=1 LUT3=1 LUT6=2 OBUF=1)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    SLICE_X4Y95          FDPE                         0.000     0.000 r  y_square_reg[0]/C
-    SLICE_X4Y95          FDPE (Prop_fdpe_C_Q)         0.456     0.456 f  y_square_reg[0]/Q
-                         net (fo=20, routed)          1.319     1.775    up_debounce/Q[0]
-    SLICE_X6Y96          LUT6 (Prop_lut6_I3_O)        0.124     1.899 r  up_debounce/y_square[7]_i_4/O
-                         net (fo=3, routed)           0.817     2.716    up_debounce_n_10
-    SLICE_X5Y97          LUT3 (Prop_lut3_I2_O)        0.124     2.840 r  VGA_R_OBUF[3]_inst_i_10/O
-                         net (fo=1, routed)           0.000     2.840    VGA_R_OBUF[3]_inst_i_10_n_0
-    SLICE_X5Y97          CARRY4 (Prop_carry4_S[0]_CO[0])
-                                                      0.364     3.204 f  VGA_R_OBUF[3]_inst_i_4/CO[0]
-                         net (fo=3, routed)           0.942     4.146    vgaRedT2
-    SLICE_X4Y94          LUT6 (Prop_lut6_I2_O)        0.373     4.519 r  VGA_B_OBUF[3]_inst_i_1/O
-                         net (fo=4, routed)           5.701    10.221    VGA_B_OBUF[0]
-    C7                   OBUF (Prop_obuf_I_O)         3.551    13.772 r  VGA_B_OBUF[1]_inst/O
-                         net (fo=0)                   0.000    13.772    VGA_B[1]
-    C7                                                                r  VGA_B[1] (OUT)
-  -------------------------------------------------------------------    -------------------
-
-Slack:                    inf
-  Source:                 x_square_reg[0]/C
+  Source:                 y_square_reg[2]/C
                             (rising edge-triggered cell FDPE)
   Destination:            VGA_R[2]
                             (output port)
   Path Group:             (none)
   Path Type:              Max at Slow Process Corner
-  Data Path Delay:        13.676ns  (logic 5.281ns (38.616%)  route 8.395ns (61.384%))
-  Logic Levels:           7  (CARRY4=2 FDPE=1 LUT2=1 LUT5=1 LUT6=1 OBUF=1)
+  Data Path Delay:        14.632ns  (logic 5.511ns (37.666%)  route 9.121ns (62.334%))
+  Logic Levels:           7  (CARRY4=2 FDPE=1 LUT3=1 LUT5=2 OBUF=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X5Y90          FDPE                         0.000     0.000 r  x_square_reg[0]/C
-    SLICE_X5Y90          FDPE (Prop_fdpe_C_Q)         0.456     0.456 f  x_square_reg[0]/Q
-                         net (fo=19, routed)          0.903     1.359    left_debounce/Q[0]
-    SLICE_X4Y91          LUT2 (Prop_lut2_I1_O)        0.124     1.483 r  left_debounce/x_square[0]_i_3/O
-                         net (fo=5, routed)           0.765     2.248    left_debounce_n_10
-    SLICE_X6Y92          LUT6 (Prop_lut6_I2_O)        0.124     2.372 r  VGA_R_OBUF[3]_inst_i_22/O
-                         net (fo=1, routed)           0.323     2.695    VGA_R_OBUF[3]_inst_i_22_n_0
-    SLICE_X4Y92          CARRY4 (Prop_carry4_DI[2]_CO[3])
-                                                      0.398     3.093 r  VGA_R_OBUF[3]_inst_i_7/CO[3]
-                         net (fo=1, routed)           0.000     3.093    VGA_R_OBUF[3]_inst_i_7_n_0
-    SLICE_X4Y93          CARRY4 (Prop_carry4_CI_CO[0])
-                                                      0.271     3.364 r  VGA_R_OBUF[3]_inst_i_3/CO[0]
-                         net (fo=3, routed)           0.600     3.964    vgaRedT28_in
-    SLICE_X4Y94          LUT5 (Prop_lut5_I1_O)        0.373     4.337 r  VGA_R_OBUF[3]_inst_i_1/O
-                         net (fo=4, routed)           5.804    10.141    VGA_R_OBUF[0]
-    C5                   OBUF (Prop_obuf_I_O)         3.535    13.676 r  VGA_R_OBUF[2]_inst/O
-                         net (fo=0)                   0.000    13.676    VGA_R[2]
+    SLICE_X3Y98          FDPE                         0.000     0.000 r  y_square_reg[2]/C
+    SLICE_X3Y98          FDPE (Prop_fdpe_C_Q)         0.456     0.456 r  y_square_reg[2]/Q
+                         net (fo=19, routed)          1.407     1.863    y_square_reg_n_1_[2]
+    SLICE_X6Y97          LUT3 (Prop_lut3_I0_O)        0.150     2.013 r  VGA_R_OBUF[3]_inst_i_55/O
+                         net (fo=1, routed)           0.812     2.825    VGA_R_OBUF[3]_inst_i_55_n_1
+    SLICE_X5Y98          LUT5 (Prop_lut5_I2_O)        0.328     3.153 r  VGA_R_OBUF[3]_inst_i_30/O
+                         net (fo=1, routed)           0.472     3.625    VGA_R_OBUF[3]_inst_i_30_n_1
+    SLICE_X4Y97          CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398     4.023 r  VGA_R_OBUF[3]_inst_i_9/CO[3]
+                         net (fo=1, routed)           0.000     4.023    VGA_R_OBUF[3]_inst_i_9_n_1
+    SLICE_X4Y98          CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     4.294 r  VGA_R_OBUF[3]_inst_i_4/CO[0]
+                         net (fo=3, routed)           0.822     5.116    vgaRedT2
+    SLICE_X7Y98          LUT5 (Prop_lut5_I2_O)        0.373     5.489 r  VGA_R_OBUF[3]_inst_i_1/O
+                         net (fo=4, routed)           5.608    11.097    VGA_R_OBUF[0]
+    C5                   OBUF (Prop_obuf_I_O)         3.535    14.632 r  VGA_R_OBUF[2]_inst/O
+                         net (fo=0)                   0.000    14.632    VGA_R[2]
     C5                                                                r  VGA_R[2] (OUT)
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 y_square_reg[0]/C
+  Source:                 y_square_reg[2]/C
+                            (rising edge-triggered cell FDPE)
+  Destination:            VGA_G[2]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        14.612ns  (logic 5.522ns (37.794%)  route 9.089ns (62.206%))
+  Logic Levels:           7  (CARRY4=2 FDPE=1 LUT3=1 LUT5=1 LUT6=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X3Y98          FDPE                         0.000     0.000 r  y_square_reg[2]/C
+    SLICE_X3Y98          FDPE (Prop_fdpe_C_Q)         0.456     0.456 r  y_square_reg[2]/Q
+                         net (fo=19, routed)          1.407     1.863    y_square_reg_n_1_[2]
+    SLICE_X6Y97          LUT3 (Prop_lut3_I0_O)        0.150     2.013 r  VGA_R_OBUF[3]_inst_i_55/O
+                         net (fo=1, routed)           0.812     2.825    VGA_R_OBUF[3]_inst_i_55_n_1
+    SLICE_X5Y98          LUT5 (Prop_lut5_I2_O)        0.328     3.153 r  VGA_R_OBUF[3]_inst_i_30/O
+                         net (fo=1, routed)           0.472     3.625    VGA_R_OBUF[3]_inst_i_30_n_1
+    SLICE_X4Y97          CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398     4.023 r  VGA_R_OBUF[3]_inst_i_9/CO[3]
+                         net (fo=1, routed)           0.000     4.023    VGA_R_OBUF[3]_inst_i_9_n_1
+    SLICE_X4Y98          CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     4.294 f  VGA_R_OBUF[3]_inst_i_4/CO[0]
+                         net (fo=3, routed)           0.811     5.105    vgaRedT2
+    SLICE_X7Y98          LUT6 (Prop_lut6_I3_O)        0.373     5.478 r  VGA_G_OBUF[3]_inst_i_1/O
+                         net (fo=4, routed)           5.588    11.065    VGA_G_OBUF[0]
+    B6                   OBUF (Prop_obuf_I_O)         3.546    14.612 r  VGA_G_OBUF[2]_inst/O
+                         net (fo=0)                   0.000    14.612    VGA_G[2]
+    B6                                                                r  VGA_G[2] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 y_square_reg[2]/C
+                            (rising edge-triggered cell FDPE)
+  Destination:            VGA_B[3]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        14.494ns  (logic 5.528ns (38.137%)  route 8.966ns (61.863%))
+  Logic Levels:           7  (CARRY4=2 FDPE=1 LUT3=1 LUT5=1 LUT6=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X3Y98          FDPE                         0.000     0.000 r  y_square_reg[2]/C
+    SLICE_X3Y98          FDPE (Prop_fdpe_C_Q)         0.456     0.456 r  y_square_reg[2]/Q
+                         net (fo=19, routed)          1.407     1.863    y_square_reg_n_1_[2]
+    SLICE_X6Y97          LUT3 (Prop_lut3_I0_O)        0.150     2.013 r  VGA_R_OBUF[3]_inst_i_55/O
+                         net (fo=1, routed)           0.812     2.825    VGA_R_OBUF[3]_inst_i_55_n_1
+    SLICE_X5Y98          LUT5 (Prop_lut5_I2_O)        0.328     3.153 r  VGA_R_OBUF[3]_inst_i_30/O
+                         net (fo=1, routed)           0.472     3.625    VGA_R_OBUF[3]_inst_i_30_n_1
+    SLICE_X4Y97          CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398     4.023 r  VGA_R_OBUF[3]_inst_i_9/CO[3]
+                         net (fo=1, routed)           0.000     4.023    VGA_R_OBUF[3]_inst_i_9_n_1
+    SLICE_X4Y98          CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     4.294 f  VGA_R_OBUF[3]_inst_i_4/CO[0]
+                         net (fo=3, routed)           0.589     4.883    vgaRedT2
+    SLICE_X7Y98          LUT6 (Prop_lut6_I2_O)        0.373     5.256 r  VGA_B_OBUF[3]_inst_i_1/O
+                         net (fo=4, routed)           5.686    10.942    VGA_B_OBUF[0]
+    D8                   OBUF (Prop_obuf_I_O)         3.552    14.494 r  VGA_B_OBUF[3]_inst/O
+                         net (fo=0)                   0.000    14.494    VGA_B[3]
+    D8                                                                r  VGA_B[3] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 y_square_reg[2]/C
                             (rising edge-triggered cell FDPE)
   Destination:            VGA_G[3]
                             (output port)
   Path Group:             (none)
   Path Type:              Max at Slow Process Corner
-  Data Path Delay:        13.658ns  (logic 4.987ns (36.518%)  route 8.670ns (63.482%))
-  Logic Levels:           6  (CARRY4=1 FDPE=1 LUT3=1 LUT6=2 OBUF=1)
+  Data Path Delay:        14.461ns  (logic 5.522ns (38.189%)  route 8.938ns (61.811%))
+  Logic Levels:           7  (CARRY4=2 FDPE=1 LUT3=1 LUT5=1 LUT6=1 OBUF=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X4Y95          FDPE                         0.000     0.000 r  y_square_reg[0]/C
-    SLICE_X4Y95          FDPE (Prop_fdpe_C_Q)         0.456     0.456 f  y_square_reg[0]/Q
-                         net (fo=20, routed)          1.319     1.775    up_debounce/Q[0]
-    SLICE_X6Y96          LUT6 (Prop_lut6_I3_O)        0.124     1.899 r  up_debounce/y_square[7]_i_4/O
-                         net (fo=3, routed)           0.817     2.716    up_debounce_n_10
-    SLICE_X5Y97          LUT3 (Prop_lut3_I2_O)        0.124     2.840 r  VGA_R_OBUF[3]_inst_i_10/O
-                         net (fo=1, routed)           0.000     2.840    VGA_R_OBUF[3]_inst_i_10_n_0
-    SLICE_X5Y97          CARRY4 (Prop_carry4_S[0]_CO[0])
-                                                      0.364     3.204 f  VGA_R_OBUF[3]_inst_i_4/CO[0]
-                         net (fo=3, routed)           0.931     4.135    vgaRedT2
-    SLICE_X4Y94          LUT6 (Prop_lut6_I3_O)        0.373     4.508 r  VGA_G_OBUF[3]_inst_i_1/O
-                         net (fo=4, routed)           5.603    10.111    VGA_G_OBUF[0]
-    A6                   OBUF (Prop_obuf_I_O)         3.546    13.658 r  VGA_G_OBUF[3]_inst/O
-                         net (fo=0)                   0.000    13.658    VGA_G[3]
+    SLICE_X3Y98          FDPE                         0.000     0.000 r  y_square_reg[2]/C
+    SLICE_X3Y98          FDPE (Prop_fdpe_C_Q)         0.456     0.456 r  y_square_reg[2]/Q
+                         net (fo=19, routed)          1.407     1.863    y_square_reg_n_1_[2]
+    SLICE_X6Y97          LUT3 (Prop_lut3_I0_O)        0.150     2.013 r  VGA_R_OBUF[3]_inst_i_55/O
+                         net (fo=1, routed)           0.812     2.825    VGA_R_OBUF[3]_inst_i_55_n_1
+    SLICE_X5Y98          LUT5 (Prop_lut5_I2_O)        0.328     3.153 r  VGA_R_OBUF[3]_inst_i_30/O
+                         net (fo=1, routed)           0.472     3.625    VGA_R_OBUF[3]_inst_i_30_n_1
+    SLICE_X4Y97          CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398     4.023 r  VGA_R_OBUF[3]_inst_i_9/CO[3]
+                         net (fo=1, routed)           0.000     4.023    VGA_R_OBUF[3]_inst_i_9_n_1
+    SLICE_X4Y98          CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     4.294 f  VGA_R_OBUF[3]_inst_i_4/CO[0]
+                         net (fo=3, routed)           0.811     5.105    vgaRedT2
+    SLICE_X7Y98          LUT6 (Prop_lut6_I3_O)        0.373     5.478 r  VGA_G_OBUF[3]_inst_i_1/O
+                         net (fo=4, routed)           5.437    10.914    VGA_G_OBUF[0]
+    A6                   OBUF (Prop_obuf_I_O)         3.546    14.461 r  VGA_G_OBUF[3]_inst/O
+                         net (fo=0)                   0.000    14.461    VGA_G[3]
     A6                                                                r  VGA_G[3] (OUT)
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 y_square_reg[0]/C
-                            (rising edge-triggered cell FDPE)
-  Destination:            VGA_G[1]
-                            (output port)
-  Path Group:             (none)
-  Path Type:              Max at Slow Process Corner
-  Data Path Delay:        13.505ns  (logic 4.986ns (36.917%)  route 8.519ns (63.083%))
-  Logic Levels:           6  (CARRY4=1 FDPE=1 LUT3=1 LUT6=2 OBUF=1)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    SLICE_X4Y95          FDPE                         0.000     0.000 r  y_square_reg[0]/C
-    SLICE_X4Y95          FDPE (Prop_fdpe_C_Q)         0.456     0.456 f  y_square_reg[0]/Q
-                         net (fo=20, routed)          1.319     1.775    up_debounce/Q[0]
-    SLICE_X6Y96          LUT6 (Prop_lut6_I3_O)        0.124     1.899 r  up_debounce/y_square[7]_i_4/O
-                         net (fo=3, routed)           0.817     2.716    up_debounce_n_10
-    SLICE_X5Y97          LUT3 (Prop_lut3_I2_O)        0.124     2.840 r  VGA_R_OBUF[3]_inst_i_10/O
-                         net (fo=1, routed)           0.000     2.840    VGA_R_OBUF[3]_inst_i_10_n_0
-    SLICE_X5Y97          CARRY4 (Prop_carry4_S[0]_CO[0])
-                                                      0.364     3.204 f  VGA_R_OBUF[3]_inst_i_4/CO[0]
-                         net (fo=3, routed)           0.931     4.135    vgaRedT2
-    SLICE_X4Y94          LUT6 (Prop_lut6_I3_O)        0.373     4.508 r  VGA_G_OBUF[3]_inst_i_1/O
-                         net (fo=4, routed)           5.452     9.960    VGA_G_OBUF[0]
-    A5                   OBUF (Prop_obuf_I_O)         3.545    13.505 r  VGA_G_OBUF[1]_inst/O
-                         net (fo=0)                   0.000    13.505    VGA_G[1]
-    A5                                                                r  VGA_G[1] (OUT)
-  -------------------------------------------------------------------    -------------------
-
-Slack:                    inf
-  Source:                 y_square_reg[0]/C
-                            (rising edge-triggered cell FDPE)
-  Destination:            VGA_B[2]
-                            (output port)
-  Path Group:             (none)
-  Path Type:              Max at Slow Process Corner
-  Data Path Delay:        13.451ns  (logic 4.964ns (36.908%)  route 8.486ns (63.092%))
-  Logic Levels:           6  (CARRY4=1 FDPE=1 LUT3=1 LUT6=2 OBUF=1)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    SLICE_X4Y95          FDPE                         0.000     0.000 r  y_square_reg[0]/C
-    SLICE_X4Y95          FDPE (Prop_fdpe_C_Q)         0.456     0.456 f  y_square_reg[0]/Q
-                         net (fo=20, routed)          1.319     1.775    up_debounce/Q[0]
-    SLICE_X6Y96          LUT6 (Prop_lut6_I3_O)        0.124     1.899 r  up_debounce/y_square[7]_i_4/O
-                         net (fo=3, routed)           0.817     2.716    up_debounce_n_10
-    SLICE_X5Y97          LUT3 (Prop_lut3_I2_O)        0.124     2.840 r  VGA_R_OBUF[3]_inst_i_10/O
-                         net (fo=1, routed)           0.000     2.840    VGA_R_OBUF[3]_inst_i_10_n_0
-    SLICE_X5Y97          CARRY4 (Prop_carry4_S[0]_CO[0])
-                                                      0.364     3.204 f  VGA_R_OBUF[3]_inst_i_4/CO[0]
-                         net (fo=3, routed)           0.942     4.146    vgaRedT2
-    SLICE_X4Y94          LUT6 (Prop_lut6_I2_O)        0.373     4.519 r  VGA_B_OBUF[3]_inst_i_1/O
-                         net (fo=4, routed)           5.408     9.927    VGA_B_OBUF[0]
-    D7                   OBUF (Prop_obuf_I_O)         3.523    13.451 r  VGA_B_OBUF[2]_inst/O
-                         net (fo=0)                   0.000    13.451    VGA_B[2]
-    D7                                                                r  VGA_B[2] (OUT)
-  -------------------------------------------------------------------    -------------------
-
-Slack:                    inf
-  Source:                 x_square_reg[0]/C
+  Source:                 y_square_reg[2]/C
                             (rising edge-triggered cell FDPE)
   Destination:            VGA_R[1]
                             (output port)
   Path Group:             (none)
   Path Type:              Max at Slow Process Corner
-  Data Path Delay:        13.298ns  (logic 5.294ns (39.813%)  route 8.004ns (60.187%))
-  Logic Levels:           7  (CARRY4=2 FDPE=1 LUT2=1 LUT5=1 LUT6=1 OBUF=1)
+  Data Path Delay:        14.394ns  (logic 5.524ns (38.378%)  route 8.870ns (61.622%))
+  Logic Levels:           7  (CARRY4=2 FDPE=1 LUT3=1 LUT5=2 OBUF=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X5Y90          FDPE                         0.000     0.000 r  x_square_reg[0]/C
-    SLICE_X5Y90          FDPE (Prop_fdpe_C_Q)         0.456     0.456 f  x_square_reg[0]/Q
-                         net (fo=19, routed)          0.903     1.359    left_debounce/Q[0]
-    SLICE_X4Y91          LUT2 (Prop_lut2_I1_O)        0.124     1.483 r  left_debounce/x_square[0]_i_3/O
-                         net (fo=5, routed)           0.765     2.248    left_debounce_n_10
-    SLICE_X6Y92          LUT6 (Prop_lut6_I2_O)        0.124     2.372 r  VGA_R_OBUF[3]_inst_i_22/O
-                         net (fo=1, routed)           0.323     2.695    VGA_R_OBUF[3]_inst_i_22_n_0
-    SLICE_X4Y92          CARRY4 (Prop_carry4_DI[2]_CO[3])
-                                                      0.398     3.093 r  VGA_R_OBUF[3]_inst_i_7/CO[3]
-                         net (fo=1, routed)           0.000     3.093    VGA_R_OBUF[3]_inst_i_7_n_0
-    SLICE_X4Y93          CARRY4 (Prop_carry4_CI_CO[0])
-                                                      0.271     3.364 r  VGA_R_OBUF[3]_inst_i_3/CO[0]
-                         net (fo=3, routed)           0.600     3.964    vgaRedT28_in
-    SLICE_X4Y94          LUT5 (Prop_lut5_I1_O)        0.373     4.337 r  VGA_R_OBUF[3]_inst_i_1/O
-                         net (fo=4, routed)           5.412     9.750    VGA_R_OBUF[0]
-    B4                   OBUF (Prop_obuf_I_O)         3.548    13.298 r  VGA_R_OBUF[1]_inst/O
-                         net (fo=0)                   0.000    13.298    VGA_R[1]
+    SLICE_X3Y98          FDPE                         0.000     0.000 r  y_square_reg[2]/C
+    SLICE_X3Y98          FDPE (Prop_fdpe_C_Q)         0.456     0.456 r  y_square_reg[2]/Q
+                         net (fo=19, routed)          1.407     1.863    y_square_reg_n_1_[2]
+    SLICE_X6Y97          LUT3 (Prop_lut3_I0_O)        0.150     2.013 r  VGA_R_OBUF[3]_inst_i_55/O
+                         net (fo=1, routed)           0.812     2.825    VGA_R_OBUF[3]_inst_i_55_n_1
+    SLICE_X5Y98          LUT5 (Prop_lut5_I2_O)        0.328     3.153 r  VGA_R_OBUF[3]_inst_i_30/O
+                         net (fo=1, routed)           0.472     3.625    VGA_R_OBUF[3]_inst_i_30_n_1
+    SLICE_X4Y97          CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398     4.023 r  VGA_R_OBUF[3]_inst_i_9/CO[3]
+                         net (fo=1, routed)           0.000     4.023    VGA_R_OBUF[3]_inst_i_9_n_1
+    SLICE_X4Y98          CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     4.294 r  VGA_R_OBUF[3]_inst_i_4/CO[0]
+                         net (fo=3, routed)           0.822     5.116    vgaRedT2
+    SLICE_X7Y98          LUT5 (Prop_lut5_I2_O)        0.373     5.489 r  VGA_R_OBUF[3]_inst_i_1/O
+                         net (fo=4, routed)           5.357    10.846    VGA_R_OBUF[0]
+    B4                   OBUF (Prop_obuf_I_O)         3.548    14.394 r  VGA_R_OBUF[1]_inst/O
+                         net (fo=0)                   0.000    14.394    VGA_R[1]
     B4                                                                r  VGA_R[1] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 y_square_reg[2]/C
+                            (rising edge-triggered cell FDPE)
+  Destination:            VGA_B[1]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        14.342ns  (logic 5.527ns (38.538%)  route 8.815ns (61.462%))
+  Logic Levels:           7  (CARRY4=2 FDPE=1 LUT3=1 LUT5=1 LUT6=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X3Y98          FDPE                         0.000     0.000 r  y_square_reg[2]/C
+    SLICE_X3Y98          FDPE (Prop_fdpe_C_Q)         0.456     0.456 r  y_square_reg[2]/Q
+                         net (fo=19, routed)          1.407     1.863    y_square_reg_n_1_[2]
+    SLICE_X6Y97          LUT3 (Prop_lut3_I0_O)        0.150     2.013 r  VGA_R_OBUF[3]_inst_i_55/O
+                         net (fo=1, routed)           0.812     2.825    VGA_R_OBUF[3]_inst_i_55_n_1
+    SLICE_X5Y98          LUT5 (Prop_lut5_I2_O)        0.328     3.153 r  VGA_R_OBUF[3]_inst_i_30/O
+                         net (fo=1, routed)           0.472     3.625    VGA_R_OBUF[3]_inst_i_30_n_1
+    SLICE_X4Y97          CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398     4.023 r  VGA_R_OBUF[3]_inst_i_9/CO[3]
+                         net (fo=1, routed)           0.000     4.023    VGA_R_OBUF[3]_inst_i_9_n_1
+    SLICE_X4Y98          CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     4.294 f  VGA_R_OBUF[3]_inst_i_4/CO[0]
+                         net (fo=3, routed)           0.589     4.883    vgaRedT2
+    SLICE_X7Y98          LUT6 (Prop_lut6_I2_O)        0.373     5.256 r  VGA_B_OBUF[3]_inst_i_1/O
+                         net (fo=4, routed)           5.535    10.791    VGA_B_OBUF[0]
+    C7                   OBUF (Prop_obuf_I_O)         3.551    14.342 r  VGA_B_OBUF[1]_inst/O
+                         net (fo=0)                   0.000    14.342    VGA_B[1]
+    C7                                                                r  VGA_B[1] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 y_square_reg[2]/C
+                            (rising edge-triggered cell FDPE)
+  Destination:            VGA_G[1]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        14.308ns  (logic 5.521ns (38.584%)  route 8.788ns (61.416%))
+  Logic Levels:           7  (CARRY4=2 FDPE=1 LUT3=1 LUT5=1 LUT6=1 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X3Y98          FDPE                         0.000     0.000 r  y_square_reg[2]/C
+    SLICE_X3Y98          FDPE (Prop_fdpe_C_Q)         0.456     0.456 r  y_square_reg[2]/Q
+                         net (fo=19, routed)          1.407     1.863    y_square_reg_n_1_[2]
+    SLICE_X6Y97          LUT3 (Prop_lut3_I0_O)        0.150     2.013 r  VGA_R_OBUF[3]_inst_i_55/O
+                         net (fo=1, routed)           0.812     2.825    VGA_R_OBUF[3]_inst_i_55_n_1
+    SLICE_X5Y98          LUT5 (Prop_lut5_I2_O)        0.328     3.153 r  VGA_R_OBUF[3]_inst_i_30/O
+                         net (fo=1, routed)           0.472     3.625    VGA_R_OBUF[3]_inst_i_30_n_1
+    SLICE_X4Y97          CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398     4.023 r  VGA_R_OBUF[3]_inst_i_9/CO[3]
+                         net (fo=1, routed)           0.000     4.023    VGA_R_OBUF[3]_inst_i_9_n_1
+    SLICE_X4Y98          CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     4.294 f  VGA_R_OBUF[3]_inst_i_4/CO[0]
+                         net (fo=3, routed)           0.811     5.105    vgaRedT2
+    SLICE_X7Y98          LUT6 (Prop_lut6_I3_O)        0.373     5.478 r  VGA_G_OBUF[3]_inst_i_1/O
+                         net (fo=4, routed)           5.286    10.764    VGA_G_OBUF[0]
+    A5                   OBUF (Prop_obuf_I_O)         3.545    14.308 r  VGA_G_OBUF[1]_inst/O
+                         net (fo=0)                   0.000    14.308    VGA_G[1]
+    A5                                                                r  VGA_G[1] (OUT)
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 y_square_reg[2]/C
+                            (rising edge-triggered cell FDPE)
+  Destination:            VGA_R[3]
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        14.259ns  (logic 5.528ns (38.766%)  route 8.731ns (61.234%))
+  Logic Levels:           7  (CARRY4=2 FDPE=1 LUT3=1 LUT5=2 OBUF=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X3Y98          FDPE                         0.000     0.000 r  y_square_reg[2]/C
+    SLICE_X3Y98          FDPE (Prop_fdpe_C_Q)         0.456     0.456 r  y_square_reg[2]/Q
+                         net (fo=19, routed)          1.407     1.863    y_square_reg_n_1_[2]
+    SLICE_X6Y97          LUT3 (Prop_lut3_I0_O)        0.150     2.013 r  VGA_R_OBUF[3]_inst_i_55/O
+                         net (fo=1, routed)           0.812     2.825    VGA_R_OBUF[3]_inst_i_55_n_1
+    SLICE_X5Y98          LUT5 (Prop_lut5_I2_O)        0.328     3.153 r  VGA_R_OBUF[3]_inst_i_30/O
+                         net (fo=1, routed)           0.472     3.625    VGA_R_OBUF[3]_inst_i_30_n_1
+    SLICE_X4Y97          CARRY4 (Prop_carry4_DI[2]_CO[3])
+                                                      0.398     4.023 r  VGA_R_OBUF[3]_inst_i_9/CO[3]
+                         net (fo=1, routed)           0.000     4.023    VGA_R_OBUF[3]_inst_i_9_n_1
+    SLICE_X4Y98          CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271     4.294 r  VGA_R_OBUF[3]_inst_i_4/CO[0]
+                         net (fo=3, routed)           0.822     5.116    vgaRedT2
+    SLICE_X7Y98          LUT5 (Prop_lut5_I2_O)        0.373     5.489 r  VGA_R_OBUF[3]_inst_i_1/O
+                         net (fo=4, routed)           5.218    10.707    VGA_R_OBUF[0]
+    A4                   OBUF (Prop_obuf_I_O)         3.552    14.259 r  VGA_R_OBUF[3]_inst/O
+                         net (fo=0)                   0.000    14.259    VGA_R[3]
+    A4                                                                r  VGA_R[3] (OUT)
   -------------------------------------------------------------------    -------------------
 
 
@@ -575,9 +631,9 @@ Slack:                    inf
 Min Delay Paths
 --------------------------------------------------------------------------------------
 Slack:                    inf
-  Source:                 down_debounce/switch_reg/C
+  Source:                 right_debounce/switch_reg/C
                             (rising edge-triggered cell FDCE)
-  Destination:            down_debounce/switch_delay_reg/D
+  Destination:            right_debounce/switch_delay_reg/D
   Path Group:             (none)
   Path Type:              Min at Fast Process Corner
   Data Path Delay:        0.262ns  (logic 0.141ns (53.808%)  route 0.121ns (46.192%))
@@ -585,177 +641,177 @@ Slack:                    inf
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X3Y90          FDCE                         0.000     0.000 r  down_debounce/switch_reg/C
-    SLICE_X3Y90          FDCE (Prop_fdce_C_Q)         0.141     0.141 r  down_debounce/switch_reg/Q
-                         net (fo=3, routed)           0.121     0.262    down_debounce/switch
-    SLICE_X3Y91          FDCE                                         r  down_debounce/switch_delay_reg/D
+    SLICE_X3Y91          FDCE                         0.000     0.000 r  right_debounce/switch_reg/C
+    SLICE_X3Y91          FDCE (Prop_fdce_C_Q)         0.141     0.141 r  right_debounce/switch_reg/Q
+                         net (fo=2, routed)           0.121     0.262    right_debounce/switch
+    SLICE_X3Y92          FDCE                                         r  right_debounce/switch_delay_reg/D
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 right_debounce/switch_reg/C
+  Source:                 inst_accel/serial_sr_reg[3]/C
                             (rising edge-triggered cell FDCE)
-  Destination:            right_debounce/switch_delay_reg/D
+  Destination:            inst_accel/serial_sr_reg[4]/D
   Path Group:             (none)
   Path Type:              Min at Fast Process Corner
-  Data Path Delay:        0.271ns  (logic 0.141ns (51.981%)  route 0.130ns (48.019%))
+  Data Path Delay:        0.271ns  (logic 0.141ns (52.018%)  route 0.130ns (47.982%))
   Logic Levels:           1  (FDCE=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X3Y90          FDCE                         0.000     0.000 r  right_debounce/switch_reg/C
-    SLICE_X3Y90          FDCE (Prop_fdce_C_Q)         0.141     0.141 r  right_debounce/switch_reg/Q
-                         net (fo=2, routed)           0.130     0.271    right_debounce/switch
-    SLICE_X4Y91          FDCE                                         r  right_debounce/switch_delay_reg/D
+    SLICE_X1Y100         FDCE                         0.000     0.000 r  inst_accel/serial_sr_reg[3]/C
+    SLICE_X1Y100         FDCE (Prop_fdce_C_Q)         0.141     0.141 r  inst_accel/serial_sr_reg[3]/Q
+                         net (fo=3, routed)           0.130     0.271    inst_accel/serial_sr[3]
+    SLICE_X0Y100         FDCE                                         r  inst_accel/serial_sr_reg[4]/D
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 x_square_reg[1]/C
-                            (rising edge-triggered cell FDPE)
-  Destination:            x_square_reg[1]/D
-  Path Group:             (none)
-  Path Type:              Min at Fast Process Corner
-  Data Path Delay:        0.330ns  (logic 0.186ns (56.282%)  route 0.144ns (43.718%))
-  Logic Levels:           2  (FDPE=1 LUT6=1)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    SLICE_X7Y90          FDPE                         0.000     0.000 r  x_square_reg[1]/C
-    SLICE_X7Y90          FDPE (Prop_fdpe_C_Q)         0.141     0.141 r  x_square_reg[1]/Q
-                         net (fo=16, routed)          0.144     0.285    left_debounce/Q[1]
-    SLICE_X7Y90          LUT6 (Prop_lut6_I1_O)        0.045     0.330 r  left_debounce/x_square[1]_i_1/O
-                         net (fo=1, routed)           0.000     0.330    left_debounce_n_6
-    SLICE_X7Y90          FDPE                                         r  x_square_reg[1]/D
-  -------------------------------------------------------------------    -------------------
-
-Slack:                    inf
-  Source:                 up_debounce/switch_reg/C
+  Source:                 inst_accel/parallel_sr_reg[12]/C
                             (rising edge-triggered cell FDCE)
-  Destination:            up_debounce/switch_delay_reg/D
+  Destination:            inst_accel/parallel_sr_reg[13]/D
   Path Group:             (none)
   Path Type:              Min at Fast Process Corner
-  Data Path Delay:        0.331ns  (logic 0.141ns (42.597%)  route 0.190ns (57.403%))
-  Logic Levels:           1  (FDCE=1)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    SLICE_X3Y91          FDCE                         0.000     0.000 r  up_debounce/switch_reg/C
-    SLICE_X3Y91          FDCE (Prop_fdce_C_Q)         0.141     0.141 r  up_debounce/switch_reg/Q
-                         net (fo=6, routed)           0.190     0.331    up_debounce/switch
-    SLICE_X2Y93          FDCE                                         r  up_debounce/switch_delay_reg/D
-  -------------------------------------------------------------------    -------------------
-
-Slack:                    inf
-  Source:                 x_square_reg[2]/C
-                            (rising edge-triggered cell FDCE)
-  Destination:            x_square_reg[3]/D
-  Path Group:             (none)
-  Path Type:              Min at Fast Process Corner
-  Data Path Delay:        0.359ns  (logic 0.186ns (51.856%)  route 0.173ns (48.144%))
-  Logic Levels:           2  (FDCE=1 LUT6=1)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    SLICE_X5Y90          FDCE                         0.000     0.000 r  x_square_reg[2]/C
-    SLICE_X5Y90          FDCE (Prop_fdce_C_Q)         0.141     0.141 r  x_square_reg[2]/Q
-                         net (fo=19, routed)          0.173     0.314    left_debounce/Q[2]
-    SLICE_X7Y90          LUT6 (Prop_lut6_I2_O)        0.045     0.359 r  left_debounce/x_square[3]_i_1/O
-                         net (fo=1, routed)           0.000     0.359    left_debounce_n_4
-    SLICE_X7Y90          FDPE                                         r  x_square_reg[3]/D
-  -------------------------------------------------------------------    -------------------
-
-Slack:                    inf
-  Source:                 h_cnt_reg[0]/C
-                            (rising edge-triggered cell FDCE)
-  Destination:            h_cnt_reg[1]/D
-  Path Group:             (none)
-  Path Type:              Min at Fast Process Corner
-  Data Path Delay:        0.363ns  (logic 0.183ns (50.353%)  route 0.180ns (49.647%))
+  Data Path Delay:        0.275ns  (logic 0.189ns (68.807%)  route 0.086ns (31.193%))
   Logic Levels:           2  (FDCE=1 LUT3=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X7Y93          FDCE                         0.000     0.000 r  h_cnt_reg[0]/C
-    SLICE_X7Y93          FDCE (Prop_fdce_C_Q)         0.141     0.141 r  h_cnt_reg[0]/Q
-                         net (fo=8, routed)           0.180     0.321    h_cnt_reg[0]
-    SLICE_X7Y93          LUT3 (Prop_lut3_I1_O)        0.042     0.363 r  h_cnt[1]_i_1/O
-                         net (fo=1, routed)           0.000     0.363    p_0_in[1]
-    SLICE_X7Y93          FDCE                                         r  h_cnt_reg[1]/D
+    SLICE_X4Y101         FDCE                         0.000     0.000 r  inst_accel/parallel_sr_reg[12]/C
+    SLICE_X4Y101         FDCE (Prop_fdce_C_Q)         0.141     0.141 r  inst_accel/parallel_sr_reg[12]/Q
+                         net (fo=1, routed)           0.086     0.227    inst_accel/parallel_sr[12]
+    SLICE_X5Y101         LUT3 (Prop_lut3_I2_O)        0.048     0.275 r  inst_accel/parallel_sr[13]_i_1/O
+                         net (fo=1, routed)           0.000     0.275    inst_accel/parallel_sr[13]_i_1_n_1
+    SLICE_X5Y101         FDCE                                         r  inst_accel/parallel_sr_reg[13]/D
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 up_debounce/counter_reg[22]/C
+  Source:                 right_debounce/counter_reg[22]/C
                             (rising edge-triggered cell FDCE)
-  Destination:            up_debounce/switch_reg/D
+  Destination:            right_debounce/switch_reg/D
   Path Group:             (none)
   Path Type:              Min at Fast Process Corner
-  Data Path Delay:        0.365ns  (logic 0.209ns (57.211%)  route 0.156ns (42.789%))
+  Data Path Delay:        0.282ns  (logic 0.209ns (74.032%)  route 0.073ns (25.968%))
   Logic Levels:           2  (FDCE=1 LUT5=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X2Y90          FDCE                         0.000     0.000 r  up_debounce/counter_reg[22]/C
-    SLICE_X2Y90          FDCE (Prop_fdce_C_Q)         0.164     0.164 r  up_debounce/counter_reg[22]/Q
-                         net (fo=3, routed)           0.156     0.320    up_debounce/counter_reg[22]
-    SLICE_X3Y91          LUT5 (Prop_lut5_I2_O)        0.045     0.365 r  up_debounce/switch_i_1/O
-                         net (fo=1, routed)           0.000     0.365    up_debounce/switch0_out
-    SLICE_X3Y91          FDCE                                         r  up_debounce/switch_reg/D
+    SLICE_X2Y91          FDCE                         0.000     0.000 r  right_debounce/counter_reg[22]/C
+    SLICE_X2Y91          FDCE (Prop_fdce_C_Q)         0.164     0.164 r  right_debounce/counter_reg[22]/Q
+                         net (fo=3, routed)           0.073     0.237    right_debounce/counter_reg[22]
+    SLICE_X3Y91          LUT5 (Prop_lut5_I2_O)        0.045     0.282 r  right_debounce/switch_i_1__2/O
+                         net (fo=1, routed)           0.000     0.282    right_debounce/switch0_out
+    SLICE_X3Y91          FDCE                                         r  right_debounce/switch_reg/D
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 y_square_reg[1]/C
-                            (rising edge-triggered cell FDPE)
-  Destination:            y_square_reg[1]/D
-  Path Group:             (none)
-  Path Type:              Min at Fast Process Corner
-  Data Path Delay:        0.365ns  (logic 0.186ns (50.911%)  route 0.179ns (49.089%))
-  Logic Levels:           2  (FDPE=1 LUT6=1)
-
-    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
-  -------------------------------------------------------------------    -------------------
-    SLICE_X3Y94          FDPE                         0.000     0.000 r  y_square_reg[1]/C
-    SLICE_X3Y94          FDPE (Prop_fdpe_C_Q)         0.141     0.141 r  y_square_reg[1]/Q
-                         net (fo=17, routed)          0.179     0.320    up_debounce/Q[1]
-    SLICE_X3Y94          LUT6 (Prop_lut6_I1_O)        0.045     0.365 r  up_debounce/y_square[1]_i_1/O
-                         net (fo=1, routed)           0.000     0.365    up_debounce_n_8
-    SLICE_X3Y94          FDPE                                         r  y_square_reg[1]/D
-  -------------------------------------------------------------------    -------------------
-
-Slack:                    inf
-  Source:                 h_cnt_reg[0]/C
+  Source:                 inst_accel/FSM_onehot_cmd_state_Q_reg[8]/C
                             (rising edge-triggered cell FDCE)
-  Destination:            h_cnt_reg[0]/D
+  Destination:            inst_accel/FSM_onehot_cmd_state_Q_reg[9]/D
   Path Group:             (none)
   Path Type:              Min at Fast Process Corner
-  Data Path Delay:        0.366ns  (logic 0.186ns (50.759%)  route 0.180ns (49.241%))
-  Logic Levels:           2  (FDCE=1 LUT2=1)
+  Data Path Delay:        0.287ns  (logic 0.186ns (64.755%)  route 0.101ns (35.245%))
+  Logic Levels:           2  (FDCE=1 LUT6=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X7Y93          FDCE                         0.000     0.000 r  h_cnt_reg[0]/C
-    SLICE_X7Y93          FDCE (Prop_fdce_C_Q)         0.141     0.141 f  h_cnt_reg[0]/Q
-                         net (fo=8, routed)           0.180     0.321    h_cnt_reg[0]
-    SLICE_X7Y93          LUT2 (Prop_lut2_I1_O)        0.045     0.366 r  h_cnt[0]_i_1/O
-                         net (fo=1, routed)           0.000     0.366    p_0_in[0]
-    SLICE_X7Y93          FDCE                                         r  h_cnt_reg[0]/D
+    SLICE_X7Y102         FDCE                         0.000     0.000 r  inst_accel/FSM_onehot_cmd_state_Q_reg[8]/C
+    SLICE_X7Y102         FDCE (Prop_fdce_C_Q)         0.141     0.141 r  inst_accel/FSM_onehot_cmd_state_Q_reg[8]/Q
+                         net (fo=6, routed)           0.101     0.242    inst_accel/FSM_onehot_cmd_state_Q_reg_n_1_[8]
+    SLICE_X6Y102         LUT6 (Prop_lut6_I5_O)        0.045     0.287 r  inst_accel/FSM_onehot_cmd_state_Q[9]_i_1/O
+                         net (fo=1, routed)           0.000     0.287    inst_accel/FSM_onehot_cmd_state_Q[9]_i_1_n_1
+    SLICE_X6Y102         FDCE                                         r  inst_accel/FSM_onehot_cmd_state_Q_reg[9]/D
   -------------------------------------------------------------------    -------------------
 
 Slack:                    inf
-  Source:                 v_cnt_reg[0]/C
+  Source:                 inst_accel/sClkCntr_reg[1]/C
                             (rising edge-triggered cell FDCE)
-  Destination:            v_cnt_reg[2]/D
+  Destination:            inst_accel/sClkCntr_reg[4]/D
   Path Group:             (none)
   Path Type:              Min at Fast Process Corner
-  Data Path Delay:        0.369ns  (logic 0.186ns (50.453%)  route 0.183ns (49.547%))
-  Logic Levels:           2  (FDCE=1 LUT4=1)
+  Data Path Delay:        0.299ns  (logic 0.186ns (62.185%)  route 0.113ns (37.815%))
+  Logic Levels:           2  (FDCE=1 LUT6=1)
 
     Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
   -------------------------------------------------------------------    -------------------
-    SLICE_X7Y95          FDCE                         0.000     0.000 r  v_cnt_reg[0]/C
-    SLICE_X7Y95          FDCE (Prop_fdce_C_Q)         0.141     0.141 r  v_cnt_reg[0]/Q
-                         net (fo=8, routed)           0.183     0.324    v_cnt_reg[0]
-    SLICE_X5Y95          LUT4 (Prop_lut4_I1_O)        0.045     0.369 r  v_cnt[2]_i_1/O
-                         net (fo=1, routed)           0.000     0.369    p_0_in__0[2]
-    SLICE_X5Y95          FDCE                                         r  v_cnt_reg[2]/D
+    SLICE_X9Y95          FDCE                         0.000     0.000 r  inst_accel/sClkCntr_reg[1]/C
+    SLICE_X9Y95          FDCE (Prop_fdce_C_Q)         0.141     0.141 r  inst_accel/sClkCntr_reg[1]/Q
+                         net (fo=7, routed)           0.113     0.254    inst_accel/sClkCntr_reg_n_1_[1]
+    SLICE_X8Y95          LUT6 (Prop_lut6_I2_O)        0.045     0.299 r  inst_accel/sClkCntr[4]_i_2/O
+                         net (fo=1, routed)           0.000     0.299    inst_accel/sClkCntr[4]_i_2_n_1
+    SLICE_X8Y95          FDCE                                         r  inst_accel/sClkCntr_reg[4]/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 x_square_reg[6]/C
+                            (rising edge-triggered cell FDCE)
+  Destination:            x_square_reg[7]/D
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.307ns  (logic 0.186ns (60.576%)  route 0.121ns (39.424%))
+  Logic Levels:           2  (FDCE=1 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X0Y95          FDCE                         0.000     0.000 r  x_square_reg[6]/C
+    SLICE_X0Y95          FDCE (Prop_fdce_C_Q)         0.141     0.141 r  x_square_reg[6]/Q
+                         net (fo=9, routed)           0.121     0.262    left_debounce/Q[6]
+    SLICE_X1Y95          LUT6 (Prop_lut6_I3_O)        0.045     0.307 r  left_debounce/x_square[7]_i_2/O
+                         net (fo=1, routed)           0.000     0.307    left_debounce_n_1
+    SLICE_X1Y95          FDCE                                         r  x_square_reg[7]/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 inst_accel/FSM_onehot_cmd_state_Q_reg[2]/C
+                            (rising edge-triggered cell FDCE)
+  Destination:            inst_accel/FSM_onehot_cmd_state_Q_reg[3]/D
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.312ns  (logic 0.186ns (59.568%)  route 0.126ns (40.432%))
+  Logic Levels:           2  (FDCE=1 LUT6=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X7Y102         FDCE                         0.000     0.000 r  inst_accel/FSM_onehot_cmd_state_Q_reg[2]/C
+    SLICE_X7Y102         FDCE (Prop_fdce_C_Q)         0.141     0.141 r  inst_accel/FSM_onehot_cmd_state_Q_reg[2]/Q
+                         net (fo=3, routed)           0.126     0.267    inst_accel/FSM_onehot_cmd_state_Q_reg_n_1_[2]
+    SLICE_X7Y101         LUT6 (Prop_lut6_I5_O)        0.045     0.312 r  inst_accel/FSM_onehot_cmd_state_Q[3]_i_1/O
+                         net (fo=1, routed)           0.000     0.312    inst_accel/FSM_onehot_cmd_state_Q[3]_i_1_n_1
+    SLICE_X7Y101         FDCE                                         r  inst_accel/FSM_onehot_cmd_state_Q_reg[3]/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 inst_accel/serial_sr_reg[0]/C
+                            (rising edge-triggered cell FDCE)
+  Destination:            inst_accel/serial_sr_reg[1]/D
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.322ns  (logic 0.141ns (43.766%)  route 0.181ns (56.234%))
+  Logic Levels:           1  (FDCE=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X1Y100         FDCE                         0.000     0.000 r  inst_accel/serial_sr_reg[0]/C
+    SLICE_X1Y100         FDCE (Prop_fdce_C_Q)         0.141     0.141 r  inst_accel/serial_sr_reg[0]/Q
+                         net (fo=3, routed)           0.181     0.322    inst_accel/serial_sr[0]
+    SLICE_X1Y100         FDCE                                         r  inst_accel/serial_sr_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+Slack:                    inf
+  Source:                 left_debounce/counter_reg[23]/C
+                            (rising edge-triggered cell FDCE)
+  Destination:            left_debounce/switch_reg/D
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        0.324ns  (logic 0.209ns (64.444%)  route 0.115ns (35.556%))
+  Logic Levels:           2  (FDCE=1 LUT5=1)
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    SLICE_X6Y92          FDCE                         0.000     0.000 r  left_debounce/counter_reg[23]/C
+    SLICE_X6Y92          FDCE (Prop_fdce_C_Q)         0.164     0.164 r  left_debounce/counter_reg[23]/Q
+                         net (fo=3, routed)           0.115     0.279    left_debounce/counter_reg[23]
+    SLICE_X5Y92          LUT5 (Prop_lut5_I1_O)        0.045     0.324 r  left_debounce/switch_i_1__1/O
+                         net (fo=1, routed)           0.000     0.324    left_debounce/switch0_out
+    SLICE_X5Y92          FDCE                                         r  left_debounce/switch_reg/D
   -------------------------------------------------------------------    -------------------
 
 

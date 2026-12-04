@@ -1,7 +1,7 @@
 Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2024 Advanced Micro Devices, Inc. All Rights Reserved.
 -------------------------------------------------------------------------------------------------------------------------------------------------
 | Tool Version     : Vivado v.2024.1 (win64) Build 5076996 Wed May 22 18:37:14 MDT 2024
-| Date             : Thu Dec  3 13:46:55 2026
+| Date             : Fri Dec  4 13:24:44 2026
 | Host             : MICHALADENND5D2 running 64-bit major release  (build 9200)
 | Command          : report_power -file lab5_top_power_routed.rpt -pb lab5_top_power_summary_routed.pb -rpx lab5_top_power_routed.rpx
 | Design           : lab5_top
@@ -30,10 +30,10 @@ Table of Contents
 ----------
 
 +--------------------------+----------------------------------+
-| Total On-Chip Power (W)  | 28.878 (Junction temp exceeded!) |
+| Total On-Chip Power (W)  | 27.497 (Junction temp exceeded!) |
 | Design Power Budget (W)  | Unspecified*                     |
 | Power Budget Margin (W)  | NA                               |
-| Dynamic (W)              | 28.081                           |
+| Dynamic (W)              | 26.700                           |
 | Device Static (W)        | 0.797                            |
 | Effective TJA (C/W)      | 4.6                              |
 | Max Ambient (C)          | 0.0                              |
@@ -52,16 +52,17 @@ Table of Contents
 +----------------+-----------+----------+-----------+-----------------+
 | On-Chip        | Power (W) | Used     | Available | Utilization (%) |
 +----------------+-----------+----------+-----------+-----------------+
-| Slice Logic    |     0.673 |      602 |       --- |             --- |
-|   LUT as Logic |     0.599 |      298 |     63400 |            0.47 |
-|   CARRY4       |     0.036 |       46 |     15850 |            0.29 |
-|   Register     |     0.032 |      197 |    126800 |            0.16 |
-|   BUFG         |     0.006 |        1 |        32 |            3.13 |
-|   Others       |     0.000 |       15 |       --- |             --- |
-| Signals        |     0.698 |      359 |       --- |             --- |
-| I/O            |    26.710 |       37 |       210 |           17.62 |
+| Slice Logic    |     0.662 |      879 |       --- |             --- |
+|   LUT as Logic |     0.583 |      404 |     63400 |            0.64 |
+|   CARRY4       |     0.036 |       60 |     15850 |            0.38 |
+|   Register     |     0.032 |      304 |    126800 |            0.24 |
+|   BUFG         |     0.006 |        2 |        32 |            6.25 |
+|   F7/F8 Muxes  |     0.004 |        4 |     63400 |           <0.01 |
+|   Others       |     0.000 |       19 |       --- |             --- |
+| Signals        |     0.703 |      531 |       --- |             --- |
+| I/O            |    25.336 |       43 |       210 |           20.48 |
 | Static Power   |     0.797 |          |           |                 |
-| Total          |    28.878 |          |           |                 |
+| Total          |    27.497 |          |           |                 |
 +----------------+-----------+----------+-----------+-----------------+
 
 
@@ -71,9 +72,9 @@ Table of Contents
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
 | Source    | Voltage (V) | Total (A) | Dynamic (A) | Static (A) | Powerup (A) | Budget (A)  | Margin (A) |
 +-----------+-------------+-----------+-------------+------------+-------------+-------------+------------+
-| Vccint    |       1.000 |     1.958 |       1.396 |      0.563 |       NA    | Unspecified | NA         |
-| Vccaux    |       1.800 |     1.071 |       0.978 |      0.093 |       NA    | Unspecified | NA         |
-| Vcco33    |       3.300 |     7.557 |       7.553 |      0.004 |       NA    | Unspecified | NA         |
+| Vccint    |       1.000 |     1.963 |       1.400 |      0.563 |       NA    | Unspecified | NA         |
+| Vccaux    |       1.800 |     1.020 |       0.927 |      0.093 |       NA    | Unspecified | NA         |
+| Vcco33    |       3.300 |     7.165 |       7.161 |      0.004 |       NA    | Unspecified | NA         |
 | Vcco25    |       2.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco18    |       1.800 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
 | Vcco15    |       1.500 |     0.000 |       0.000 |      0.000 |       NA    | Unspecified | NA         |
@@ -138,14 +139,15 @@ Table of Contents
 +------------------+-----------+
 | Name             | Power (W) |
 +------------------+-----------+
-| lab5_top         |    28.081 |
-|   down_debounce  |     0.043 |
-|   inst_seg7      |     0.982 |
-|     khzdiv_inst  |     0.138 |
-|   left_debounce  |     0.046 |
-|   mhz25_inst     |     0.145 |
-|   right_debounce |     0.042 |
-|   up_debounce    |     0.039 |
+| lab5_top         |    26.700 |
+|   down_debounce  |     0.042 |
+|   inst_accel     |     0.013 |
+|   inst_seg7      |     0.929 |
+|     khzdiv_inst  |     0.148 |
+|   left_debounce  |     0.048 |
+|   mhz25_inst     |     0.135 |
+|   right_debounce |     0.039 |
+|   up_debounce    |     0.057 |
 +------------------+-----------+
 
 

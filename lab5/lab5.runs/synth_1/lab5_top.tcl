@@ -56,6 +56,8 @@ if {$::dispatch::connected} {
 }
 
 OPTRACE "synth_1" START { ROLLUP_AUTO }
+set_param chipscope.maxJobs 1
+set_param xicom.use_bs_reader 1
 OPTRACE "Creating in-memory project" START { }
 create_project -in_memory -part xc7a100tcsg324-1
 
@@ -71,6 +73,7 @@ set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
 read_vhdl -library xil_defaultlib {
+  C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/accel_spi_rw.vhd
   C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/debounce.vhd
   C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/pulseGenerator.vhd
   C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/seg7_hex.vhd

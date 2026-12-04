@@ -242,7 +242,6 @@ begin
           when WAIT_100MS =>
             CSb <= '1';
             timerStart <= '1';
-            timerMax <= "101111101011110000100000000"; --100 million
             timerMax <= "000000000011000011010100000";
             if (timerDone = '1') then
               SPIdone <= '1';

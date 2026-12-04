@@ -37,7 +37,13 @@ entity lab5_top is
           VGA_HS    : out std_logic; --vga horizontal sync
           VGA_VS    : out std_logic; --vga vertical sync
           SEG7_CATH : out std_logic_vector (7 downto 0); -- seg7 cathodes
-          AN        : out std_logic_vector (7 downto 0)); --seg7 anodes
+          AN        : out std_logic_vector (7 downto 0); --seg7 anodes
+          
+          -- SPI signals
+          ACL_CSN   : out STD_LOGIC;
+          ACL_MOSI  : out STD_LOGIC;
+          ACL_SCLK   : out STD_LOGIC;
+          ACL_MISO   : in STD_LOGIC);
 end lab5_top;
 
 architecture Behavioral of lab5_top is
@@ -63,6 +69,15 @@ signal y_coord : std_logic_vector (7 downto 0);
 signal vgaRedT : std_logic; -- enb for red
 signal vgaBlueT : std_logic; -- enb for blue
 signal vgaGreenT : std_logic; --enb for green
+signal seg7 : std_logic_vector (3 downto 0); -- signal for seventh segment
+signal seg6 : std_logic_vector (3 downto 0); -- signal for sixth segment
+signal seg5 : std_logic_vector (3 downto 0); -- signal for fifth segment
+signal seg4 : std_logic_vector (3 downto 0); -- signal for fourth segment
+signal accel_AD : std_logic_vector(7 downto 0);
+signal accel_1D : std_logic_vector(7 downto 0);
+signal accel_x : std_logic_vector(7 downto 0);
+signal accel_y : std_logic_vector(7 downto 0);
+signal accel_z : std_logic_vector(7 downto 0);
 
 begin
     -- Create 25MHz enable pulse
@@ -94,12 +109,25 @@ begin
         char1 => y_coord(7 downto 4),
         char2 => x_coord(3 downto 0),
         char3 => x_coord(7 downto 4),
-        char4 => "0000",
-        char5 => "0000",
-        char6 => "0000",
-        char7 => "0000",
+        char4 => seg4,
+        char5 => seg5,
+        char6 => seg6,
+        char7 => seg7,
         char_enc => SEG7_CATH,
         anode => AN);
+        
+    inst_accel : entity work.accel_spi_rw port map (
+        clk => CLK,
+        reset => RST,
+        DATA_X => accel_x,
+        DATA_Y => accel_y,
+        DATA_Z => accel_z,
+        ID_AD => accel_AD,
+        ID_1D => accel_1D,
+        CSb => ACL_CSN,
+        MOSI => ACL_MOSI,
+        SCLK => ACL_SCLK,
+        MISO => ACL_MISO);
 
     counters: process (CLK, RST)
     begin
@@ -189,5 +217,37 @@ begin
     VGA_R <= (others => vgaRedT);
     VGA_B <= (others => vgaBlueT);
     VGA_G <= (others => vgaGreenT);
+    
+    switches: process (CLK, RST)
+    begin
+        if (RST = '1') then
+            seg7 <= "0000";
+            seg6 <= "0000";
+            seg5 <= "0000";
+            seg4 <= "0000";
+        elsif (rising_edge(CLK)) then
+            if (SW(3 downto 2) = "00") then
+                seg7 <= accel_1D(7 downto 4);
+                seg6 <= accel_1D(3 downto 0);
+                seg5 <= accel_AD(7 downto 4);
+                seg4 <= accel_AD(3 downto 0);
+            elsif (SW(3 downto 2) = "01") then
+                seg7 <= "0000";
+                seg6 <= "0000";
+                seg5 <= accel_x(7 downto 4);
+                seg4 <= accel_x(3 downto 0);
+            elsif (SW(3 downto 2) = "10") then
+                seg7 <= "0000";
+                seg6 <= "0000";
+                seg5 <= accel_y(7 downto 4);
+                seg4 <= accel_y(3 downto 0);
+            else
+                seg7 <= "0000";
+                seg6 <= "0000";
+                seg5 <= accel_z(7 downto 4);
+                seg4 <= accel_z(3 downto 0);
+            end if;
+        end if;
+    end process switches;
 
 end Behavioral;

@@ -1,6 +1,6 @@
 -------------------------------------
 | Tool Version : Vivado v.2024.1
-| Date         : Thu Dec  3 13:46:17 2026
+| Date         : Fri Dec  4 13:24:06 2026
 | Host         : MICHALADENND5D2
 | Design       : design_1
 | Device       : xc7a100t-csg324-1--

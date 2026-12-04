@@ -106,6 +106,7 @@ set ACTIVE_STEP write_bitstream
 set rc [catch {
   create_msg_db write_bitstream.pb
   set_param chipscope.maxJobs 1
+  set_param xicom.use_bs_reader 1
   set_param runs.launchOptions { -jobs 2  }
   open_checkpoint lab5_top_routed.dcp
   set_property webtalk.parent_dir C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.cache/wt [current_project]
