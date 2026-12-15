@@ -1,0 +1,144 @@
+; Author:	K. Newlander
+; LAB6 Starter Design that contains a global register that defaults to 0 on startup
+;	Adds '1' for each press of BTNR
+;	Subtracts '1' for each press of BTNL
+
+; Extra ASM to fix issue with Vivado (see documentation), Skips Address 03
+	JUMP cold_start
+	JUMP cold_start
+	JUMP cold_start
+	JUMP cold_start
+; Cold Start
+cold_start:
+
+; SLIDERS are assigned to PORT 02
+; SLIDER(0) is the 0th bit of the input value
+; SLIDER(1) is the 1st bit of the input value
+; SLIDER(2) is the 2nd bit of the input value
+; SLIDER(3) is the 3rd bit of the input value
+; SLIDER(4) notates an addition operation
+; SLIDER(5) notates a subtraction operation
+; SLIDER(6) notates a left shift operation
+; SLIDER(7) notates a multiplication operation
+
+; PUSHBTNs are assigned to PORT 03
+; PUSHBTN(0) is used to add 1 (BTN_R)
+; PUSHBTN(1) is used to subtract 1 (BTN_L)
+; PUSHBTN(3) is used to reset design (BTN_D)
+
+; NOTE: (s# usage):
+; s0,s1,s2 - Used in delay subroutines
+; s3	-	Stores global register for value to display
+; s4    -       Stores slider signal
+; s5	-	Stores the debounced push btn signal
+; s6	-	Debounced register
+; s7    -	Input register from switches 0 to 3
+
+	reset: 	LOAD s3, 00								;reset ALU setpoint to 0
+			OUTPUT s3, 04							;display reset values
+			LOAD s5, 00
+			LOAD s6, 00
+
+			;; wait for btn 3 to be depressed to exit reset state
+			INPUT s5, 03
+			TEST s5, 08
+			JUMP NZ, reset	;stay in reset until 'depressed'
+		
+	; Main Processing Loop
+	; Runs debouncer on input push btns
+	; Checks current state of push btns to perform operation
+	mainlp:	INPUT s5, 03	; store push buttons
+			CALL del10ms	; delay 10ms
+			INPUT s6, 03	; store push buttons again
+			AND s5, s6		; AND push buttons to only keep signals high if held for 10ms
+			
+			; Determine if Btn0 was pressed
+			TEST s5, 01
+			CALL NZ, opcheck ; Check Switch inputs for operation
+			
+			; Determine if Btn3 was pressed
+			TEST s5, 08
+			JUMP NZ, reset	; Jump to reset
+			
+			; Update Displays
+			OUTPUT s3, 04	; Update Display with ALU REG
+			OUTPUT s4, 05
+
+			JUMP mainlp
+
+	;	OPERATION ASSIGNMENT
+	opcheck: 	TEST s4, 04
+			CALL NZ, opadd  ; Start Addition
+
+			TEST s4, 05
+			CALL NZ, opsub  ; Start Subtraction
+	
+			TEST s4, 06
+			CALL NZ, opshift ; Start Left Shift
+
+			TEST s4, 07
+			CALL NZ, opmultiply ; Start Multiplication
+
+	
+	;	ADD OPERATION
+	;	Handles Carry
+	opadd:	ADD 	s3, 01 ; ADD 1 to register
+	
+	addopend:	INPUT s5, 03
+				TEST s5, 01			;check btn0 and only exit this function if button isn't pressed
+				JUMP NZ, addopend	;stay in this routine until btn is depressed
+				RETURN
+	
+	;	SUBTRACT OPERATION
+	;	Basic Subtract
+	opsub:	SUB s3, 01		; subtract 1 from S3
+	
+	subend:	INPUT s5, 03
+			TEST s5, 01			;check btn1 and only exit this function if button isn't pressed
+			JUMP NZ, subend	;stay in this routine until btn is depressed
+			RETURN
+
+	;	SHIFT OPERATION
+	opshift:	SL1 s3
+
+	shiftend: 	INPUT s5, 03
+			TEST s5, 01			;check btn1 and only exit this function if button isn't pressed	
+			JUMP NZ, shiftend	;stay in this routine until btn is depressed	
+			RETURN	
+
+	;	MULTIPLICATION OPERATION
+	opmultiply:	SL1 s3 		; shift input 1
+			SL1 s7		; shift input 2
+			ADD s3, s7	; add together
+
+
+	multend:	INPUT s5, 03
+			TEST s5, 01			;check btn1 and only exit this function if button isn't pressed	
+			JUMP NZ, multend	;stay in this routine until btn is depressed	
+			RETURN	
+	
+	
+
+	;;HELPER FUNCTIONS FROM TESTPROG (used for delay in top level, added a 10ms delay)
+	delms:	INPUT s0,07
+	delmslp:	INPUT s1,07
+			COMPARE s0,s1
+			JUMP Z, delmslp
+			RETURN
+			
+	del10ms:	LOAD s2, F5	;load 245
+	del10mslp:	CALL delms
+				ADD s2, 01
+				JUMP NZ, del10mslp
+				RETURN
+
+	del250ms:	LOAD s2, 05
+	del250mslp: CALL delms
+			ADD s2, 01
+			JUMP NZ, del250mslp
+			RETURN
+				
+						
+						                  
+						
+						                  
