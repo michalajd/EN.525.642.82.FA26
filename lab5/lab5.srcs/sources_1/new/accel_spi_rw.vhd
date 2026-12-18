@@ -242,7 +242,8 @@ begin
           when WAIT_100MS =>
             CSb <= '1';
             timerStart <= '1';
-            timerMax <= "000000000011000011010100000";
+            --timerMax <= "000000000011000011010100000"; -- simulation
+            timerMax <= "000100110001001011010000000"; -- synthesis
             if (timerDone = '1') then
               SPIdone <= '1';
               spi_state_D <= IDLE;
@@ -306,17 +307,37 @@ begin
     begin
         if (reset = '1') then
             serial_sr <= (others => '0');
+            DATA_X <= (others => '0');
+            DATA_Y <= (others => '0');
+            DATA_Z <= (others => '0');
+            ID_AD <= (others => '0');
+            ID_1D <= (others => '0');
         elsif (rising_edge(clk)) then
             if(spi_state_Q = CHECK_SCLK_CNTR and sClkCntr < 24) then
                 serial_sr <= serial_sr(22 downto 0) & MISO;
             end if;
+            if (cmd_state_Q = CAPTURE_X) then
+                DATA_X <= serial_sr(7 downto 0);
+            end if;
+            if (cmd_state_Q = CAPTURE_Y) then
+                DATA_Y <= serial_sr(7 downto 0);
+            end if;
+            if (cmd_state_Q = CAPTURE_Z) then
+                DATA_Z <= serial_sr(7 downto 0);
+            end if;
+            if (cmd_state_Q = CAPTURE_ID_AD) then
+                ID_AD <= serial_sr(7 downto 0);
+            end if;
+            if (cmd_state_Q = CAPTURE_ID_1D) then
+                ID_1D <= serial_sr(7 downto 0);
+            end if;
         end if;
     end process SerialtoParallel;
     
-    ID_AD <= serial_sr(7 downto 0) when (cmd_state_Q = CAPTURE_ID_AD) else (others => '0');
-    ID_1D <= serial_sr(7 downto 0) when (cmd_state_Q = CAPTURE_ID_1D) else (others => '0');
-    DATA_X <= serial_sr(7 downto 0) when (cmd_state_Q = CAPTURE_X) else (others => '0');
-    DATA_Y <= serial_sr(7 downto 0) when (cmd_state_Q = CAPTURE_Y) else (others => '0');
-    DATA_Z <= serial_sr(7 downto 0) when (cmd_state_Q = CAPTURE_Z) else (others => '0');
+    --ID_AD <= serial_sr(7 downto 0) when (cmd_state_Q = CAPTURE_ID_AD) else (others => '0');
+    --ID_1D <= serial_sr(7 downto 0) when (cmd_state_Q = CAPTURE_ID_1D) else (others => '0');
+    --DATA_X <= serial_sr(7 downto 0) when (cmd_state_Q = CAPTURE_X) else (others => '0');
+    --DATA_Y <= serial_sr(7 downto 0) when (cmd_state_Q = CAPTURE_Y) else (others => '0');
+    --DATA_Z <= serial_sr(7 downto 0) when (cmd_state_Q = CAPTURE_Z) else (others => '0');
 
 end Behavioral;

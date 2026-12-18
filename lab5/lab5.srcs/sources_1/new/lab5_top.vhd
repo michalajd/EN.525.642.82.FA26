@@ -78,6 +78,7 @@ signal accel_1D : std_logic_vector(7 downto 0);
 signal accel_x : std_logic_vector(7 downto 0);
 signal accel_y : std_logic_vector(7 downto 0);
 signal accel_z : std_logic_vector(7 downto 0);
+signal x_enb : std_logic;
 
 begin
     -- Create 25MHz enable pulse
@@ -128,6 +129,12 @@ begin
         MOSI => ACL_MOSI,
         SCLK => ACL_SCLK,
         MISO => ACL_MISO);
+        
+    inst_datax : entity work.accel_signal port map (
+        clk => CLK,
+        rst => RST,
+        signal_in => accel_x(7 downto 4),
+        signal_out => x_enb);
 
     counters: process (CLK, RST)
     begin
@@ -156,14 +163,14 @@ begin
     VGA_VS <= '1' when ((v_cnt >= 490) and (v_cnt < 492)) else '0'; -- 480+front porch, 525-back porch
     
     -- Process to move the red square
-    square : process (CLK, RST)
+    square: process (CLK, RST)
     begin
         if (RST = '1') then
             x_square <= x_default;
             y_square <= y_default;
         elsif (rising_edge(CLK)) then
             if (SW(0) = '1') then
-                if (btnu_db = '1') then
+                if (accel_x(7 downto 4) = "0001") then
                     if (y_square = "00000000") then
                         y_square <= "00001110";
                     else y_square <= y_square - 1;
@@ -184,8 +191,31 @@ begin
                     else x_square <= x_square + 1;
                     end if;
                 end if;
+            elsif (SW(0) = '0') then
+                if (btnu_db = '1') then
+                        if (y_square = "00000000") then
+                            y_square <= "00001110";
+                        else y_square <= y_square - 1;
+                        end if;
+                    elsif (btnd_db = '1') then
+                        if (y_square = "00001110") then
+                            y_square <= "00000000";
+                        else y_square <= y_square + 1;
+                        end if;
+                    elsif (btnl_db = '1') then
+                        if (x_square = "00000000") then
+                         x_square <= "00010011";
+                        else x_square <= x_square - 1;
+                        end if;
+                    elsif (x_enb = '1') then
+                        if (x_square = "00010011") then
+                            x_square <= "00000000";
+                        else x_square <= x_square + 1;
+                        end if;
+                    end if;
             end if;
         end if;
+    
     end process square;
     
     

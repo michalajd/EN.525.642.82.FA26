@@ -1,7 +1,7 @@
-Running: xsim.dir/accel_spi_rw_tb_behav/xsimk.exe -simmode gui -wdb accel_spi_rw_tb_behav.wdb -simrunnum 0 -socket 53882
+Running: xsim.dir/accel_spi_rw_tb_behav/xsimk.exe -simmode gui -wdb accel_spi_rw_tb_behav.wdb -simrunnum 0 -socket 56076
 Design successfully loaded
-Design Loading Memory Usage: 19480 KB (Peak: 19480 KB)
-Design Loading CPU Usage: 46 ms
+Design Loading Memory Usage: 19584 KB (Peak: 19584 KB)
+Design Loading CPU Usage: 15 ms
 Simulation completed
-Simulation Memory Usage: 28488 KB (Peak: 28488 KB)
-Simulation CPU Usage: 1483 ms
+Simulation Memory Usage: 28632 KB (Peak: 28632 KB)
+Simulation CPU Usage: 1514 ms

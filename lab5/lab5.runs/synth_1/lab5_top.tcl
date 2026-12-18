@@ -73,6 +73,7 @@ set_property ip_cache_permissions {read write} [current_project]
 OPTRACE "Creating in-memory project" END { }
 OPTRACE "Adding files" START { }
 read_vhdl -library xil_defaultlib {
+  C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/accel_signal.vhd
   C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/accel_spi_rw.vhd
   C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/debounce.vhd
   C:/Users/michaladennis/vhdl_labs/EN.525.642.82.FA26/lab5/lab5.srcs/sources_1/new/pulseGenerator.vhd
